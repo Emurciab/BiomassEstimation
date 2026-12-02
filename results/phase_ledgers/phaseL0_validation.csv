@@ -1,0 +1,46 @@
+section,check,expected,observed,result,detail
+counts,K2 roster rows,42,42,PASS,Source phaseK_toa_v2_units_input.csv; source rows retained one per roster row
+counts,K2 distinct unit IDs,42,42,PASS,Exact source unit_id uniqueness
+counts,K2 product branches,42 SR + 42 TOA,42 SR + 42 TOA,PASS,"Exact K2 (unit_id, collection_role) branch grain"
+counts,K2 candidate source rows,163,163,PASS,All source candidate rows retained
+counts,Phase F row_id uniqueness,63,63,PASS,Exact Phase F row_id uniqueness
+counts,K2 unit inventory,42,42,PASS,One output row per K2 roster row
+counts,Phase F unit inventory,63,63,PASS,One output row per Phase F row_id
+counts,Units total,105,105,PASS,Expected 42 K2 plus 63 Phase F
+counts,Component links,207,207,PASS,Expected 144 K2 plus 63 provisional Phase F
+counts,Target evidence,171,171,PASS,Expected 99 K4 + 9 K2 placeholders + 63 Phase F placeholders
+counts,K2 branch inventory,84,84,PASS,"All unit/role records, including zero-candidate branches"
+counts,Candidate inventory,289,289,PASS,Expected 163 K2 + 63 Phase F PS + 63 Phase F S2
+joins,K2 Phase D link rows,144,144,PASS,Exact D.unit_id restriction to K2 roster; one row per D/master match
+joins,Phase F exact provisional D-to-master links,63,63,PASS,"Phase F row_id exact component_record_id, then exact source_row_ids == pflux_row"
+joins,Applicable K4 target rows,99,99,PASS,K4 records restricted to exact K2 unit IDs
+scope,K2 non-passing units retained,9,9,PASS,No branch pass for these units; all roster units retained regardless of target/asset/S2/SR evidence
+scope,No neighborhood verdict promoted,no neighborhood pass,0,PASS,Point/branch states remain saved-source statuses; no neighborhood inference
+scope,No missing link labeled NO_OVERLAP,0,0,PASS,Unknown-key gaps remain UNKNOWN/unresolved
+scope,No target eligibility promoted,source-only or UNKNOWN,field_target_eligibility excluded from derived inventory,PASS,K4 verdicts copied only; missing K4 rows are not ineligibility
+scope,K4 target evidence scope,recorded units only,33 K2 units,RECORDED,K4 verdicts are retained only for source-recorded units; absence is not target ineligibility
+source preservation,K2 candidate row locators,163,163,PASS,"Candidate rows retained by physical CSV row, not collapsed by scene or coordinate"
+source preservation,Component link keys resolve to named source rows,0,0,PASS,Every populated D component ID/master pflux row exists in its named source
+source preservation,K4 target source locators resolve,0,0,PASS,Every saved K4 target row retains its exact physical source row locator
+source preservation,K2 candidate source locators resolve,0,0,PASS,Every K2 candidate locator maps to a saved candidate row; branch locator retained too
+joins,Duplicate or ambiguous component links,reported,ambiguous=0; unresolved_missing=0,RECORDED,"Retained at source grain; records: phaseD_outwindow_scene_check_component_links.csv, phaseA_master_groundtruth.csv, phaseF_ps2_extraction.csv"
+preservation,Read-only input unchanged: phaseK_toa_v2_units_input.csv,671b435bd10e77e8a7eaa9a932c03fe41272f7b75a4e3103c9389a0b374c09c6,671b435bd10e77e8a7eaa9a932c03fe41272f7b75a4e3103c9389a0b374c09c6,PASS,Hash and size compared before/after; input was not modified
+preservation,Read-only input unchanged: phaseK2_pspoint_units.csv,8bf0df6539d74a4fec58d5300f56c2f06dd315df0b5b01c7e59286afabfcd329,8bf0df6539d74a4fec58d5300f56c2f06dd315df0b5b01c7e59286afabfcd329,PASS,Hash and size compared before/after; input was not modified
+preservation,Read-only input unchanged: phaseK2_pspoint_candidates.csv,5b60412f08519700a9fed680bd6261dbcbf6f3bb660b06157a3adb2850603cb5,5b60412f08519700a9fed680bd6261dbcbf6f3bb660b06157a3adb2850603cb5,PASS,Hash and size compared before/after; input was not modified
+preservation,Read-only input unchanged: phaseD_outwindow_scene_check_component_links.csv,6c09e7b6651a1c7e779c29b39d898a801eb56b74decad7639d38b0ac7762e81e,6c09e7b6651a1c7e779c29b39d898a801eb56b74decad7639d38b0ac7762e81e,PASS,Hash and size compared before/after; input was not modified
+preservation,Read-only input unchanged: phaseA_master_groundtruth.csv,9c622898c64b758cd52b73b3a11c04848d668b97e176ef293aec8a93f6efdde5,9c622898c64b758cd52b73b3a11c04848d668b97e176ef293aec8a93f6efdde5,PASS,Hash and size compared before/after; input was not modified
+preservation,Read-only input unchanged: phaseK4_targetaudit_target_feasibility.csv,0d15715bea0e580b2350c98c04c593f2ef89d4abf238e54fc7216f1d8379f6da,0d15715bea0e580b2350c98c04c593f2ef89d4abf238e54fc7216f1d8379f6da,PASS,Hash and size compared before/after; input was not modified
+preservation,Read-only input unchanged: phaseF_ps2_extraction.csv,ed96972a229bcc6887891243883e8bd90a9df4abfc9a86e586acf2cc6e35a95b,ed96972a229bcc6887891243883e8bd90a9df4abfc9a86e586acf2cc6e35a95b,PASS,Hash and size compared before/after; input was not modified
+preservation,Read-only input unchanged: phaseH3e_sr_sequences_flagged.csv,7893650939b2465628f8e90d6870a8110d931a672d4fb360d68a11b92a27c8a9,7893650939b2465628f8e90d6870a8110d931a672d4fb360d68a11b92a27c8a9,PASS,Hash and size compared before/after; input was not modified
+preservation,Pre-existing regular files modified or removed,0,0,PASS,Recursive regular-file snapshot; symlinks not followed; zero changes/removals
+preservation,Unexpected new regular files,0,0,PASS,New outputs restricted to planned phaseL0_ files
+preservation,New output naming,all phaseL0_,0,PASS,All generated artifacts in artifact root use phaseL0_ prefix
+output integrity,Read-back schema and row count: phaseL0_units.csv,17 columns / 105 rows,17 expected columns / 105 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_component_links.csv,18 columns / 207 rows,18 expected columns / 207 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_target_evidence.csv,12 columns / 171 rows,12 expected columns / 171 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_branches.csv,13 columns / 84 rows,13 expected columns / 84 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_candidates.csv,17 columns / 289 rows,17 expected columns / 289 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_prior_links.csv,22 columns / 245 rows,22 expected columns / 245 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_summary.csv,6 columns / 43 rows,6 expected columns / 43 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_input_manifest.csv,5 columns / 10 rows,5 expected columns / 10 rows,PASS,header_match=True; row_count_match=True
+output integrity,Read-back schema and row count: phaseL0_run_metadata.csv,2 columns / 15 rows,2 expected columns / 15 rows,PASS,header_match=True; row_count_match=True

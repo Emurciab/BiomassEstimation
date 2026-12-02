@@ -1,0 +1,21 @@
+section,check,expected,observed,result,detail
+target_provenance,105_unit_cohort_split,105 (63 PF + 42 K2),105 (63 PF + 42 K2),PASS,Exact 105-unit reconciliation
+target_provenance,target_status_counts,60/3/16/17/9,60/3/16/17/9,PASS,PF Typha/other and K2 Typha/SAV/excluded counts
+target_provenance,pf_sta_and_tc_measured,47 STA34 + 13 STA2; 63 TC_MEASURED,47 STA34 + 13 STA2; all63=True,PASS,100% TC_MEASURED on all 63 PHASE_F rows
+target_provenance,k2_mixed_mono_sav_excluded,4 mixed (3 LIVE_AG nt>0); 12 mono (all nt==0); 17 SAV caveats; 9 UNKNOWN,mix=4(nt>0:3) mono=12(all0=True) sav_cav=True ex_unk=True,PASS,"K2 Typha mixed/mono partition, SAV caveats, and 9 excluded UNKNOWN"
+target_provenance,el_columns_strict_boolean,all True/False,True,PASS,All 8 eligibility columns initialized False/True cleanly
+target_provenance,l2_cluster_site_reconciliation,E1:36/8/7 E2:36/8/7 E3:56/10/8 E4:51/9/8 E5:56/9/8,E1:36/8/7 E2:36/8/7 E3:56/10/8 E4:51/9/8 E5:56/9/8,PASS,Exact match against phaseL2_r3_paired_cohorts_and_groups.csv
+counts_and_folds,E1_E2_identical_36_and_folds,True,True,PASS,E2 uses exact same 36 units and LOCO/LOSO fold maps as E1
+counts_and_folds,E4_SR_3m_RGB_retains_51,20 rows all n_units=51,20 rows min_n=51,PASS,SR_3m_RGB retains all 51 units across M0/M1/M2_RIDGE_RGB4
+counts_and_folds,analytical_table_row_counts,oof=492 comp=658 shift=128 k2=136,oof=492 comp=658 shift=128 k2=136,PASS,Exact row counts across analytical tables
+counts_and_folds,shift28_all_rows_28_units,"128 rows, n_units=28, n_groups in {6,7}",True,PASS,shift28 has 7 clusters (LOCO) and 6 sites (LOSO)
+counts_and_folds,k2_descriptive_and_transfer_counts,"desc=16 xfer=120 train_n=[47, 60]","desc=16 xfer=120 train_n=[47, 60]",PASS,16 descriptive (Typha+SAV) + 120 cross-year transfer rows
+leakage_and_partitions,zero_leakage_exact_fold_partitions,492 configs disjoint & complete,configs=492 leak_ok=True part_ok=True,PASS,Every outer fold partitions units disjointly with train+test=n_units
+numerical_verification,kkt_max_abs_residual_all_fits,<= 1.0e-10,3.600e-11 (11296 fits),PASS,Closed-form Ridge/OLS normal equation KKT residual
+numerical_verification,independent_nested_ridgecv_recompute,<= 1.0e-7 across 16 folds,max_diff=4.944e-09 kkt=9.095e-13 folds=16,PASS,"Leak-free inner-fold standardization, alpha*, beta, smearing, y_pred"
+numerical_verification,synthetic_exact_perm_p,"2/128, 2/256, 2/64, 1.0","0.015625, 0.007812, 0.031250, 1.000000",PASS,Exact 2^G sign-flip test on synthetic vectors
+numerical_verification,observed_perm_p_from_fold_predictions,<= 1.0e-8,0.000e+00,PASS,Recomputed exact 2^G MSE & MAE p-values from saved predictions
+numerical_verification,spearman_tied_average_ranks,0.948683298051,0.948683298051,PASS,Pure-numpy average-rank tie handling vs exact sqrt(0.9)
+schema_hygiene,zero_unknown_or_blank_in_analytical_tables,0,0,PASS,Checked all 7 analytical + summary tables for UNKNOWN/blank/NaN
+quarantine_and_immutability,offline_module_and_bytecode_quarantine,dont_write_bytecode=True; forbidden=[],dont_write_bytecode=True; forbidden=[],PASS,Zero GEE/Auth/torch/L1/L2 imports; zero bytecode writes
+quarantine_and_immutability,preexisting_files_preserved,unchanged=1046 mod=0 del=0 bad_add=0 pycache=12,unchanged=1046 mod=0 del=0 bad_add=0 pycache=12,PASS,All pre-run files untouched; zero .pyc added

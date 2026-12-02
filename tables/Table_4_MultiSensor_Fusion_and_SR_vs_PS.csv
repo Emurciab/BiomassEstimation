@@ -1,0 +1,25 @@
+Panel,Col_1,Col_2,Col_3,Col_4,Col_5,Col_6,Col_7,Col_8
+Panel_A_Fusion_OOF [HEADER],Target / Cohort / Support,Model Branch,n / G,RMSE,MAE,R²_OOF,ρ_OOF,p vs M0
+Panel_A_Fusion_OOF,MK57 Dead Shoots (m⁻²) C10,Causal SR+SWIR+S1 (p=6),57 / 15,2.24,1.77,+0.500,+0.711,0.014*
+Panel_A_Fusion_OOF,MK57 Dead Shoots (m⁻²) C10,PS 3 m+SWIR+S1 (p=6),57 / 15,2.53,1.82,+0.359,+0.622,0.031*
+Panel_A_Fusion_OOF,MK56 Dead Shoots (m⁻²) C20,Causal SR+SWIR+S1 (p=6),56 / 15,2.24,1.73,+0.499,+0.740,0.016*
+Panel_A_Fusion_OOF,MK57 Total Shoots (m⁻²) C10,PS 3 m+SWIR+S1 (p=6),57 / 15,4.14,3.17,+0.353,+0.589,0.029*
+Panel_A_Fusion_OOF,MK17 Live Frac (T4) C10,Causal SR+SWIR+S1 (p=6),15 / 15,0.10,0.08,+0.487,+0.621,0.130
+Panel_A_Fusion_OOF,MK17 Live Frac (T4) C10,PS 4-Band Full (p=6),15 / 15,0.20,0.17,-0.930,-0.114,0.145
+Panel_A_Fusion_OOF,MK17 Live Frac (T4) C20,PS 3 m+SWIR+S1 (p=6),15 / 15,0.09,0.07,+0.580,+0.821,0.017*
+Panel_A_Fusion_OOF,MK17 Live Frac (T4) C20,Causal SR+SWIR+S1 (p=6),15 / 15,0.10,0.08,+0.494,+0.643,0.107
+Panel_A_Fusion_OOF,MK17 Canopy C (g C m⁻²) C20,PS 3 m+SWIR+S1 (p=6),15 / 15,548.19,382.12,+0.199,+0.418,0.184
+Panel_A_Fusion_OOF,MK LAI-2200 C10,Causal SR+SWIR+S1 (p=6),20 / 13,1.05,0.87,-0.070,-0.520,0.859
+Panel_A_Fusion_OOF,PFLUX Canopy C (g C m⁻²) C10,Causal SR WA-NIR (p=1),19 / 9,285.20,234.63,+0.469,+0.679,0.453
+Panel_A_Fusion_OOF,PFLUX19 Canopy C (+PHENO5),SR+SWIR+S1+PHENO5 (p=11),19 / 9,216.43,178.06,+0.694,+0.844,0.184
+Panel_B_Paired_HeadToHead [HEADER],Target / Support,Paired Contrast (A vs B),RMSE_A,RMSE_B,ΔRMSE %,Group Wins,p_mse (2^G),Verdict
+Panel_B_Paired_HeadToHead,Dead Shoots C10,SR+FUSE vs PS+FUSE,2.24,2.53,-11.7%,12/15,0.020*,SR wins*
+Panel_B_Paired_HeadToHead,Dead Shoots C20,SR+FUSE vs PS+FUSE,2.24,2.54,-11.6%,13/15,0.031*,SR wins*
+Panel_B_Paired_HeadToHead,Dead Shoots C10,SR+FUSE vs S2+FUSE,2.32,2.46,-6.0%,9/15,0.126,Parity
+Panel_B_Paired_HeadToHead,Live Frac MK17 C10,SR RE+PSRI vs PS 4B,0.15,0.20,-25.1%,13/15,0.015*,SR wins*
+Panel_B_Paired_HeadToHead,Live Frac MK17 C10,SR+FUSE vs PS+FUSE,0.10,0.14,-28.8%,11/15,0.019*,SR wins*
+Panel_B_Paired_HeadToHead,MK LAI-2200 C10,SR+FUSE vs PS+FUSE,1.05,1.07,-2.1%,9/13,0.040*,SR wins*
+Panel_B_Paired_HeadToHead,MK LAI-2200 C20,SR+Tex+FUSE vs S2+FUSE,1.04,1.06,-1.6%,8/15,0.778,Parity
+Panel_B_Paired_HeadToHead,PFLUX Canopy C C20,SR+FUSE vs PS+FUSE,390.38,404.93,-3.6%,8/9,0.062,Parity
+Panel_B_Paired_HeadToHead,Live Frac MK17 C20,SR+FUSE vs PS+FUSE,0.10,0.09,+9.8%,4/15,0.631,Parity
+Panel_B_Paired_HeadToHead,Canopy C MK17 C20,SR+FUSE vs PS+FUSE,629.03,548.19,+14.7%,2/15,0.008**,PS wins*

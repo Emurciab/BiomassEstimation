@@ -1,0 +1,117 @@
+\begin{table*}[htbp]
+    \centering
+    \caption{Submerged aquatic vegetation (SAV) water-column attenuation and Chara carbonate bias, GEDI L2A hit sparsity, and zero-shot cross-STA/cross-cohort transfer ceilings.}
+    \label{tab:m5_s4_sav_gedi_transfer}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) SAV Water-Column Light Extinction Correlations \& Out-of-Site Models (STA-2 Cells 1 \& 3)}\par\smallskip
+    \begin{tabular}{p{2.3cm} c p{2.4cm} p{2.7cm} c r r r r}
+        \toprule
+        \textbf{SAV Cohort} & \textbf{Eval Mode} & \textbf{Target} & \textbf{Feature / Model} & \textbf{n / G} & \textbf{r / RMSE} & \textbf{\ensuremath{\rho}} & \textbf{LOSO R\ensuremath{^2}} & \textbf{Chara Rate} \\
+        \midrule
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & hls\_nir & 12 / 3 & r=-0.555 & -0.660 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & hls\_nir & 12 / 3 & r=-0.866 & -0.874 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & hls\_ndvi & 12 / 3 & r=-0.727 & -0.709 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & hls\_ndvi & 12 / 3 & r=-0.887 & -0.874 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & hls\_mndwi & 12 / 3 & r=+0.543 & +0.667 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & hls\_mndwi & 12 / 3 & r=+0.884 & +0.825 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & lyzenga\_lnG\_over\_lnB & 12 / 3 & r=-0.206 & -0.028 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & lyzenga\_lnG\_over\_lnB & 12 / 3 & r=-0.578 & -0.476 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & LOSO\_OOF & SAV\_DRY\_G\_M2 & HLS\_RAW & 12 / 3 & RMSE=180.0 & +0.867 & +0.791 & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & LOSO\_OOF & SAV\_DRY\_G\_M2 & HLS\_LYZENGA & 12 / 3 & RMSE=198.4 & +0.545 & +0.747 & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & LOSO\_OOF & SAV\_DRY\_G\_M2 & HLS\_PLUS\_DEPTH & 12 / 3 & RMSE=190.2 & +0.671 & +0.767 & 0.6667 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & hls\_nir & 17 / 2 & r=+0.373 & +0.335 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & hls\_ndvi & 17 / 2 & r=+0.096 & +0.374 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & hls\_mndwi & 17 / 2 & r=-0.513 & -0.352 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & lyzenga\_lnG\_over\_lnB & 17 / 2 & r=+0.254 & +0.190 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & LOSO\_OOF & RECORDED\_DRY\_G\_M2\_SUM & HLS\_RAW & 17 / 2 & RMSE=400.9 & +0.185 & -6.666 & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & LOSO\_OOF & RECORDED\_DRY\_G\_M2\_SUM & HLS\_LYZENGA & 17 / 2 & RMSE=159.2 & +0.568 & -0.208 & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & LOSO\_OOF & RECORDED\_DRY\_G\_M2\_SUM & HLS\_PLUS\_DEM & 17 / 2 & RMSE=598.2 & +0.185 & -16.065 & 0.9412 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Macrophyte Measured Carbon Content (\% Dry Mass) \& Carbonate Precipitation Bias}\par\smallskip
+    \begin{tabular}{p{4.3cm} r r r p{2.7cm} p{3.8cm}}
+        \toprule
+        \textbf{Species / Compartment / Flag} & \textbf{n} & \textbf{Mean TC\%} & \textbf{SD TC\%} & \textbf{Min--Max / Range} & \textbf{Provenance / Caveat} \\
+        \midrule
+        Calcifying SAV (Unacidified TC) & 81 & 22.37\% & 2.31\% & 19.3--36.1\% & phaseA\_master\_groundtruth.csv \\
+        Vascular SAV (Unacidified TC) & 15 & 34.62\% & 4.30\% & 24.9--45.4\% & phaseA\_master\_groundtruth.csv \\
+        Emergent Macrophyte (All Comp. TC) & 652 & 43.28\% & 2.05\% & 32.9--54.6\% & phaseA\_master\_groundtruth.csv \\
+          Typha: LIVE LEAVES & 125 & 42.39\% & 1.52\% & 39.3--52.4\% & phaseA\_master\_groundtruth.csv \\
+          Typha: DEAD LEAVES & 132 & 44.94\% & 1.42\% & 32.9--49.0\% & phaseA\_master\_groundtruth.csv \\
+          Typha: SHOOTBASE & 132 & 42.87\% & 1.34\% & 37.6--47.7\% & phaseA\_master\_groundtruth.csv \\
+          Typha: RHIZOMES & 131 & 41.40\% & 1.86\% & 36.0--46.7\% & phaseA\_master\_groundtruth.csv \\
+          Typha: ROOTS & 132 & 44.73\% & 1.43\% & 41.6--54.6\% & phaseA\_master\_groundtruth.csv \\
+        STA-2 C3 K5 Calcifier Marl Flag & 16/17 & 25.6\% (literature ref) & vs 14.1--16.1\% HCl-TOC & +10\% inorganic CaCO\ensuremath{_3} & NO\_\_CHARA\_TC\_VS\_TOC\_UNRESOLVED \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(c) GEDI L2A Orbit Overlap Across Post-Launch 2019-10 Field Plots (\ensuremath{\le}50 m Radius)}\par\smallskip
+    \begin{tabular}{p{3.0cm} p{2.0cm} c p{2.4cm} r r r c}
+        \toprule
+        \textbf{Unit ID} & \textbf{Site} & \textbf{Date} & \textbf{Status} & \textbf{rh98 (m)} & \textbf{rh75 (m)} & \textbf{rh50 (m)} & \textbf{Quality Flag} \\
+        \midrule
+        PF\_STA34\_C3A\_A16\_2019-10-16 & STA34\_C3A\_A16 & 2019-10-16 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A20\_2019-10-16 & STA34\_C3A\_A20 & 2019-10-16 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A23\_2019-10-16 & STA34\_C3A\_A23 & 2019-10-16 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A52\_2019-10-21 & STA34\_C3A\_A52 & 2019-10-21 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A56\_2019-10-21 & STA34\_C3A\_A56 & 2019-10-21 & HIT\_WITHIN\_50M & 2.970000 & 0.930000 & -0.070000 & 1 \\
+        PF\_STA34\_C3A\_A59\_2019-10-21 & STA34\_C3A\_A59 & 2019-10-21 & HIT\_WITHIN\_50M & 2.870000 & 0.890000 & -0.220000 & 1 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(d) Best Zero-Shot Cross-STA \& Cross-Cohort Transfer Per Scope/Target (Phase L3b-2b)}\par\smallskip
+    \begin{tabular}{p{3.6cm} p{2.3cm} p{3.3cm} c r r r}
+        \toprule
+        \textbf{Transfer Direction} & \textbf{Target} & \textbf{Best Model (Support)} & \textbf{n\_tr \ensuremath{\rightarrow} n\_ev} & \textbf{RMSE\_eval} & \textbf{R\ensuremath{^2}\_eval} & \textbf{Spearman \ensuremath{\rho}} \\
+        \midrule
+        MK2\_MK3\_TO\_CT\_FINAL\_S1 & T1\_LIVE\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 30 \ensuremath{\rightarrow} 8 & 178.99 & -0.130 & +0.286 \\
+        MK2\_MK3\_TO\_CT\_FINAL\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 30 \ensuremath{\rightarrow} 8 & 723.82 & -0.784 & -0.452 \\
+        MK2\_MK3\_TO\_CT\_FINAL\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 30 \ensuremath{\rightarrow} 8 & 0.22 & -1.258 & +0.000 \\
+        MK2\_TO\_MK3\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C20) & 15 \ensuremath{\rightarrow} 15 & 229.57 & -5.237 & -0.257 \\
+        MK2\_TO\_MK3\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C20) & 15 \ensuremath{\rightarrow} 15 & 659.99 & -0.333 & -0.175 \\
+        MK2\_TO\_MK3\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 15 & 0.14 & -0.097 & +0.146 \\
+        MK3\_TO\_MK2\_S1 & T1\_LIVE\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 15 & 265.35 & -1.794 & +0.214 \\
+        MK3\_TO\_MK2\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 15 \ensuremath{\rightarrow} 15 & 806.00 & -0.862 & -0.461 \\
+        MK3\_TO\_MK2\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 15 & 0.16 & -0.356 & +0.407 \\
+        MK3\_TO\_PF\_ALL3 & T1\_LIVE\_C & M\_PS\_TEX\_HURDLE (C10) & 15 \ensuremath{\rightarrow} 19 & 224.16 & -0.853 & -0.004 \\
+        MK3\_TO\_PF\_ALL3 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 19 & 340.47 & +0.028 & +0.507 \\
+        MK3\_TO\_PF\_ALL3 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 19 & 0.17 & -1.313 & -0.177 \\
+        MK3\_TO\_PF\_PS & T1\_LIVE\_C & M\_PS\_TEX\_HURDLE (C10) & 15 \ensuremath{\rightarrow} 23 & 212.01 & -0.948 & -0.068 \\
+        MK3\_TO\_PF\_PS & T2\_CANOPY\_LD\_C & M\_PS\_NIR\_WA (C10) & 15 \ensuremath{\rightarrow} 23 & 416.74 & -0.489 & +0.478 \\
+        MK3\_TO\_PF\_PS & T4\_LIVE\_FRAC & M\_PS\_NDVI (C10) & 15 \ensuremath{\rightarrow} 23 & 0.18 & -1.765 & -0.045 \\
+        MK3\_TO\_PF\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C20) & 15 \ensuremath{\rightarrow} 24 & 217.57 & -1.042 & -0.248 \\
+        MK3\_TO\_PF\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 24 & 331.75 & +0.069 & +0.489 \\
+        MK3\_TO\_PF\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C20) & 15 \ensuremath{\rightarrow} 24 & 0.17 & -1.691 & +0.236 \\
+        MK3\_TO\_PF\_S2 & T1\_LIVE\_C & M\_S2\_UNMIX\_3EM (C10) & 15 \ensuremath{\rightarrow} 22 & 223.98 & -1.079 & +0.370 \\
+        MK3\_TO\_PF\_S2 & T2\_CANOPY\_LD\_C & M\_S2\_UNMIX\_3EM (C10) & 15 \ensuremath{\rightarrow} 22 & 385.46 & -0.051 & -0.459 \\
+        MK3\_TO\_PF\_S2 & T4\_LIVE\_FRAC & M\_S2\_SWIR\_NDSVI\_NDTI (C10) & 15 \ensuremath{\rightarrow} 22 & 0.19 & -2.232 & +0.176 \\
+        MK\_LAI\_TO\_CT\_LAI\_NOV\_S2 & LAI\_2200 & M\_S2\_VSWIR\_RIDGE (C10) & 37 \ensuremath{\rightarrow} 14 & 1.25 & -0.926 & -0.204 \\
+        PF\_MK2\_MK3\_TO\_CT\_FINAL\_S1 & T1\_LIVE\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 54 \ensuremath{\rightarrow} 8 & 183.74 & -0.191 & -0.619 \\
+        PF\_MK2\_MK3\_TO\_CT\_FINAL\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 54 \ensuremath{\rightarrow} 8 & 653.90 & -0.456 & -0.452 \\
+        PF\_MK2\_MK3\_TO\_CT\_FINAL\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 54 \ensuremath{\rightarrow} 8 & 0.19 & -0.715 & +0.143 \\
+        PF\_MK3\_TO\_CT\_FINAL\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C10) & 39 \ensuremath{\rightarrow} 8 & 193.75 & -0.324 & -0.619 \\
+        PF\_MK3\_TO\_CT\_FINAL\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 39 \ensuremath{\rightarrow} 8 & 546.17 & -0.016 & -0.452 \\
+        PF\_MK3\_TO\_CT\_FINAL\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C20) & 39 \ensuremath{\rightarrow} 8 & 0.18 & -0.460 & +0.095 \\
+        PF\_TO\_MK3\_ALL3 & T1\_LIVE\_C & M\_S1\_VH\_DB (C10) & 19 \ensuremath{\rightarrow} 15 & 174.80 & -2.616 & -0.268 \\
+        PF\_TO\_MK3\_ALL3 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 19 \ensuremath{\rightarrow} 15 & 571.89 & -0.001 & +0.007 \\
+        PF\_TO\_MK3\_ALL3 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 19 \ensuremath{\rightarrow} 15 & 0.16 & -0.426 & -0.157 \\
+        PF\_TO\_MK3\_PS & T1\_LIVE\_C & M\_PS\_TEX\_HURDLE (C10) & 23 \ensuremath{\rightarrow} 15 & 177.93 & -2.747 & -0.211 \\
+        PF\_TO\_MK3\_PS & T2\_CANOPY\_LD\_C & M\_PS\_TEX\_HURDLE (C10) & 23 \ensuremath{\rightarrow} 15 & 633.51 & -0.228 & -0.493 \\
+        PF\_TO\_MK3\_PS & T4\_LIVE\_FRAC & M\_PS\_TEX\_HURDLE (C10) & 23 \ensuremath{\rightarrow} 15 & 0.17 & -0.596 & -0.436 \\
+        PF\_TO\_MK3\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C20) & 24 \ensuremath{\rightarrow} 15 & 165.82 & -2.254 & -0.257 \\
+        PF\_TO\_MK3\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 24 \ensuremath{\rightarrow} 15 & 571.16 & +0.002 & +0.021 \\
+        PF\_TO\_MK3\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C20) & 24 \ensuremath{\rightarrow} 15 & 0.17 & -0.577 & +0.286 \\
+        PF\_TO\_MK3\_S2 & T1\_LIVE\_C & M\_S2\_UNMIX\_3EM (C20) & 22 \ensuremath{\rightarrow} 15 & 193.04 & -3.410 & -0.050 \\
+        PF\_TO\_MK3\_S2 & T2\_CANOPY\_LD\_C & M\_S2\_RE\_PSRI (C10) & 22 \ensuremath{\rightarrow} 15 & 601.37 & -0.106 & -0.557 \\
+        PF\_TO\_MK3\_S2 & T4\_LIVE\_FRAC & M\_S2\_RE\_PSRI (C20) & 22 \ensuremath{\rightarrow} 15 & 0.16 & -0.415 & +0.582 \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item Panels (a--c) establish why SAV modeling and spaceborne GEDI waveform canopy height cannot support operational STA carbon mapping without bathymetric depth decoupling, HCl-TOC chemistry, and Tier B airborne LiDAR.
+        \item Panel (d) confirms zero-shot transfer across cells/STAs never exceeds R\ensuremath{^2}\_eval = +0.0694 (MK3 \ensuremath{\rightarrow} PFLUX S1 Canopy C), empirically justifying Tier 3 Phase L4 gating.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}

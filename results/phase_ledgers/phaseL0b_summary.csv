@@ -1,0 +1,41 @@
+scope,metric,value,unit_of_count,source_table,note
+split_role,TRAIN_FIT,5346,samples,phaseL0b_sr_sample_inventory.csv,"clean train pool, clean_train_index in the seed-42 train subset"
+split_role,VAL_CHECKPOINT_SELECT,100,samples,phaseL0b_sr_sample_inventory.csv,the 100 samples held out for best_model.pt selection
+split_role,TRAIN_EXCLUDED_BAD,26,samples,phaseL0b_sr_sample_inventory.csv,bad_indices.npy rows removed from the training pool
+split_role,TEST_EVAL,1360,samples,phaseL0b_sr_sample_inventory.csv,held-out test rows evaluated by evaluate_models.py
+split_role,TEST_EXCLUDED_NAN,7,samples,phaseL0b_sr_sample_inventory.csv,test rows in evaluation_config skip_indices (100% NaN)
+all_dates_in_2022_2025,YES,6839,samples,phaseL0b_sr_sample_inventory.csv,every Sentinel-2 and Planet frame date of the sample falls in 2022-2025
+all_dates_in_2022_2025,NO,0,samples,phaseL0b_sr_sample_inventory.csv,at least one parsed frame date falls outside 2022-2025
+all_dates_in_2022_2025,UNKNOWN,0,samples,phaseL0b_sr_sample_inventory.csv,one of the two date lists is empty or unparseable
+overlap_classification,EXACT_DATE_OVERLAP,0,units,phaseL0b_field_sr_overlap.csv,a field harvest/scene/H3e date equals an SR frame date
+overlap_classification,SAME_TILE_OTHER_YEAR,84,units,phaseL0b_field_sr_overlap.csv,no shared date but the 0.007 deg tiles intersect
+overlap_classification,SAME_STA_NONOVERLAPPING_TILE_OTHER_YEAR,21,units,phaseL0b_field_sr_overlap.csv,"same STA, no tile intersection"
+overlap_classification,DISJOINT_STA_AND_YEAR,0,units,phaseL0b_field_sr_overlap.csv,different STA and no shared date
+overlap_classification,UNKNOWN,0,units,phaseL0b_field_sr_overlap.csv,required coordinate/date evidence is unresolved
+permitted_sr_claim_scope,WITHHOLD_EXACT_LEAKAGE,0,units,phaseL0b_field_sr_overlap.csv,an exact date match was found -> SR evidence withheld
+permitted_sr_claim_scope,RETROSPECTIVE_IN_STA_HINDCAST_POSTHARVEST_SEQ,63,units,phaseL0b_field_sr_overlap.csv,"PHASE_F, at least one saved H3e frame is after the harvest date"
+permitted_sr_claim_scope,RETROSPECTIVE_IN_STA_HINDCAST_PREHARVEST_SEQ,0,units,phaseL0b_field_sr_overlap.csv,"PHASE_F, every saved H3e frame is on or before the harvest date"
+permitted_sr_claim_scope,RETROSPECTIVE_IN_STA_HINDCAST_SCENE_PENDING_L2,42,units,phaseL0b_field_sr_overlap.csv,"K2 unit, no date leakage, target scene still pending phase L2"
+permitted_sr_claim_scope,DESCRIPTIVE_ONLY_UNRESOLVED,0,units,phaseL0b_field_sr_overlap.csv,"an SR sample leaves 2022-2025, or the checkpoint/radiometry gate did not PASS, or the overlap classification is UNKNOWN"
+consistency_status,PASS,21,checks,phaseL0b_checkpoint_and_code_audit.csv,verified against the cited read-only evidence
+consistency_status,FAIL,0,checks,phaseL0b_checkpoint_and_code_audit.csv,contradicts the cited read-only evidence
+consistency_status,INFO,4,checks,phaseL0b_checkpoint_and_code_audit.csv,"recorded evidence/limitation, no pass/fail semantics"
+consistency_status,UNRESOLVED,0,checks,phaseL0b_checkpoint_and_code_audit.csv,required evidence could not be established offline
+ALL,sr_samples_inventory_rows,6839,rows,phaseL0b_sr_sample_inventory.csv,"one row per chunk sample, sample_id 0..6838"
+ALL,chunk_files_read,46,files,metadata.json datasets[*].chunk_files,"100% of the 46 chunk files, no subsampling"
+ALL,field_units_rows,105,rows,phaseL0b_field_sr_overlap.csv,all 105 phase L0 units (42 K2 + 63 PHASE_F)
+ALL,field_units_K2,42,rows,phaseL0b_field_sr_overlap.csv,K2 cohort
+ALL,field_units_PHASE_F,63,rows,phaseL0b_field_sr_overlap.csv,PHASE_F cohort
+ALL,field_units_missing_tile_bounds,0,rows,phaseL0b_field_sr_overlap.csv,must be 0
+ALL,field_units_exact_date_overlap,0,rows,phaseL0b_field_sr_overlap.csv,exact SR/field date collisions
+ALL,spatial_tile_intersect_rows_any_split,84,rows,phaseL0b_field_sr_overlap.csv,field tiles whose 0.007 deg box intersects a same-STA SR tile
+ALL,test_group_includes_TEST_EXCLUDED_NAN,YES,flag,phaseL0b_field_sr_overlap.csv,"spatial_*_count_test = TEST_EVAL (1,360) + TEST_EXCLUDED_NAN (7); TEST_EXCLUDED_NAN is reported but never evaluated by evaluate_models.py"
+ALL,min_sr_date_across_all_chunks,2022-01-30,date,phaseL0b_sr_sample_inventory.csv,"earliest Sentinel-2 or Planet frame date over all 6,839 samples"
+ALL,producer_chunk_pass_peak_rss_mb,88.1,MB,phaseL0b_run_metadata.csv,"peak RSS while all 46 chunk files were unpickled; torch is imported only afterwards, so this is the figure the < 250 MB budget applies to"
+ALL,producer_absolute_peak_rss_mb,789.8,MB,phaseL0b_run_metadata.csv,"absolute peak process RSS for the whole run, dominated by the mandatory torch runtime that the checkpoint audit and random_split require"
+ALL,validation_checks_failed,0,checks,phaseL0b_validation.csv,0 required for a clean run
+ALL,preservation_modified_pre_existing,0,files,phaseL0b_preservation_manifest.csv,must be 0
+ALL,preservation_removed,0,files,phaseL0b_preservation_manifest.csv,must be 0
+ALL,preservation_added_non_phaseL0b,0,files,phaseL0b_preservation_manifest.csv,must be 0
+ALL,auth_credential_files_touched,0,files,phaseL0b_run_metadata.csv,"Auth/*.json never opened, stat'ed or hashed"
+ALL,live_gee_or_network_calls,0,calls,phaseL0b_run_metadata.csv,offline audit only

@@ -1,0 +1,10 @@
+section,check,expected,observed,result,detail
+roster,exact_178_targets_harmonized_and_pflux_126_quadrats,"178 units (27 PF from 126 foliar quads, 15 MK2, 15 MK3, 45 MK_LAI, 90 MK_DEN, 18 CT_FINAL, 32 CT_LAI)","178 units (PF_quads=126, MK2=15, MK3=15, LAI=45, DEN=90, CT_BIO=18, CT_LAI=32)",PASS,
+dedup_and_tc,mk2017_exact_duplicate_block_and_missing_tc_flags,"mk17_dup_mismatches=0, MK3_2015_ag_c=NOT_APPLICABLE, PF_F3_2015_qc=3/4, CT_FINAL=TC_FLAG_Q",dup_mismatches=0,PASS,
+quarantine,offline_zero_gee_auth_torch_and_bytecode,"dont_write_bytecode=True, loaded_bad=[]","dont_write_bytecode=True, loaded_bad=[]",PASS,
+solver,closed_form_ridge_and_wa_kkt_residual,<= 1.0e-10,1.273e-11,PASS,
+solver,unmix_3em_nnls_bounds_and_sum_le_1,True,True,PASS,
+inference,exact_2g_mc100k_and_underpowered_dispatch,"methods=['EXACT_2G', 'MC_100000_SEED_20261122', 'NOT_APPLICABLE_M0_BASELINE', 'UNDERPOWERED_LT_6'], bad=False","methods=['EXACT_2G', 'MC_100000_SEED_20261122', 'NOT_APPLICABLE_M0_BASELINE', 'UNDERPOWERED_LT_6'], bad=False",PASS,
+schema,zero_unknown_blank_nan_inf_across_all_tables,0,0,PASS,
+schema,t4_live_frac_predictions_in_unit_interval,0 < pred < 1,"[0.0197, 0.7686]",PASS,
+preservation,preexisting_1095_files_unchanged_and_pycache_12,"1095/1095 unchanged, mod=0, del=0, bad_add=0, pycache=12","1095/1095 unchanged, mod=0, del=0, bad_add=0, pycache=12",PASS,

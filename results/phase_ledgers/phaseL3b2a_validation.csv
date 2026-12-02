@@ -1,0 +1,15 @@
+section,check,expected,observed,result,detail
+roster,exact_178_unique_units,178 (27 PF + 115 MK + 36 CT),178 (27 PF + 115 MK + 36 CT),PASS,
+roster,mk_and_ct_linkage_counts,"mk_bio=30, mk_lai=45, mk_den=90, ct_bio=18, ct_lai=32","mk_bio=30, mk_lai=45, mk_den=90, ct_bio=18, ct_lai=32",PASS,
+quarantine,zero_outcome_column_reads_and_forbidden_modules,"outcome_reads=0, dont_write_bytecode=True, authgee=False, torch=False","outcome_reads=0, dont_write_bytecode=True, authgee=False, torch=False",PASS,
+gee,computepixels_budget_and_exact_dedup,0 < calls == unique_windows <= 800,"calls=482, unique_windows=482, tasks=482",PASS,
+geometry,shapely_vs_circle_rect_area_invariants,"max_norm_weight_diff <= 1e-6, chord_margin_excess <= 0","max_w_diff=3.128e-08, margin_ex=-9.812e-06",PASS,
+synthetic,SYN-01: S1 linear power averaged before dB/gamma0/RVI conversion,True,True,PASS,"diff=1.776e-14, jensen_gap=1.037 dB"
+synthetic,SYN-02: S2 10-band VSWIR indices + denom=0 guard + SCL cloud rejection,True,True,PASS,"diff=0.000e+00, zero_status=UNRESOLVED_DENOM, cloud_w_pass=0.000"
+synthetic,SYN-03: PS UDM2 quality screening + weighted quantiles + f_veg_nir,True,True,PASS,"p10=0.2500, p90=0.3500, f_veg=1.0000, rej=1.000"
+synthetic,SYN-04: Shapely quad_segs=2048 vs L1.circle_rect_area & 8192-gon clipper (C10 & C20),True,True,PASS,"max_w_diff=3.121e-08, max_chord_excess=-1.702e-05, max_ngon=5.414e-11"
+cross_phase,s2_c10_vs_phaseL2_r3_support_features,n >= 1 and max_abs_diff <= 1e-6,"n=36, max_abs_diff=4.922e-07",PASS,
+cross_phase,ps_c10_vs_phaseL2_r3_support_features,n >= 1 and max_abs_diff <= 1e-6,"n=40, max_abs_diff=4.985e-07",PASS,
+schema,zero_unknown_blank_nan_inf_in_computed_features,"0 hits across 1,068 rows",0 hits across 1068 rows,PASS,
+geometry,weight_partition_closure_and_zero_offgrid,"max_wsum_dev <= 2e-9, max_offgrid <= 1e-9","max_wsum_dev=0.000e+00, max_offgrid=0.000e+00",PASS,
+preservation,preexisting_1080_files_unchanged_and_pycache_12,"1080/1080 unchanged, mod=0, del=0, bad_add=0, pycache=12","1080/1080 unchanged, mod=0, del=0, bad_add=0, pycache=12",PASS,

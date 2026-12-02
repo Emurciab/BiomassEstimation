@@ -1,0 +1,14 @@
+section,check,expected,observed,result,detail
+subsupport_gate,recomputed_band_means_vs_L2_support_features_all6_branches,<= 1.0e-6 across all 6 branches,c10=354 max=4.998e-07; c10+p0=757 max=4.998e-07,PASS,100% of passing C10@S0 and P0@S0 cells across all 6 branches matched L2
+subsupport_gate,frozen_H4_SR_34_pixel_clip_sanity_check,34 sequences and <= 1.0e-5,"34 sequences, max_abs_diff=4.917e-07",PASS,Verified all 34 phaseH4_sr_out_*_primary.npz arrays vs phaseH4_sr_inference_sanity_rows.csv
+targets_and_composites,multipool_60PF_16K2_verified_and_mass_conservation,"60 PF + 16 K2, mass_err <= 1e-9","60 PF + 16 K2, max_err=0.000e+00",PASS,All 76 Typha quadrats verified across LIVE/DEAD/SHOOTBASE dry and carbon
+targets_and_composites,composite_site_date_counts,PF60=15 E5=15 E1_all=12 E1_mge2=10 E4=14 K2=3,"{""E1_ALL12SD"":12,""E1_MGE2_10SD"":10,""E4_14SD"":14,""E5_15SD"":15,""K2_ALL3SD"":3,""K2_MIXED1SD"":1,""K2_MONO3SD"":3,""PF60_ALL"":15}",PASS,Exact composite site-date counts per benchmark scope
+numerical_and_leakage,kkt_max_abs_residual_all_fits,<= 1.0e-10,3.638e-12 (28000 fits),PASS,"Closed-form OLS, Ridge, and M3 constrained KKT residuals"
+numerical_and_leakage,independent_recompute_M4a_inner_CV_and_M3_water_anchored,<= 1.0e-7,max_diff=4.972e-09,PASS,Independent LOSO recomputation of inner-CV Ridge M4a and water-anchored M3
+numerical_and_leakage,B4_quadrat_r2_strictly_bounded_by_oracle,all B4 QUADRAT_025M2 r2_oof <= r2_max_between_oracle,"552 rows checked, all_ok=True",PASS,Theorem check: stand-level OOF predictions cannot exceed oracle site-date ceiling
+numerical_and_leakage,synthetic_exact_2powG_perm_p,"2/128, 2/256, 2/64, 1.0","0.015625, 0.007812, 0.031250, 1.000000",PASS,Synthetic exact 2^G sign-flip test verification
+numerical_and_leakage,observed_2powG_perm_p_recompute_from_saved_preds,<= 1.0e-7,max_diff=4.063e-09,PASS,Independent exact 2^G sign-flip p-value verification on G=8 and G=15
+schema_and_provenance,zero_unknown_blank_nan_and_provenance_tier_tagged,bad_tokens=0; prov_bad=0,bad_tokens=0; prov_bad=0,PASS,All analytical tables & summary checked for clean tokens and provenance_tier
+schema_and_provenance,discovery_origin_honest_separation,both > 0 and sum == len(oof_metrics),diagnosis=168; prospective=4260; total=4428,PASS,T2~M2_OLS_NIR flagged DIAGNOSIS_MOTIVATED_T2_NIR vs all others PROSPECTIVE_REFORMULATION_TEST
+quarantine_and_immutability,offline_module_and_bytecode_quarantine,dont_write_bytecode=True; forbidden=[],dont_write_bytecode=True; forbidden=[],PASS,Zero GEE/Auth/torch/L1/L2 imports; zero .pyc creation
+quarantine_and_immutability,preexisting_1064_files_preserved_and_pycache_12,pre_r2=1064/1064 pre_L0_L3=1061/1061 mod=0 del=0 bad_add=0 pycache=12,pre_r2=1064/1064 pre_L0_L3=1061/1061 mod=0 del=0 bad_add=0 pycache=12,PASS,"All 1,064 pre-r2 (1,061 L0-L3 + 3 attempt-1) files byte-unchanged; zero .pyc added"

@@ -1,0 +1,508 @@
+% Manuscript 5 Publication Table Suite (Main Tables 1-6 & Supplementary Tables S1-S4)
+% Auto-generated offline by generate_manuscript5_tables.py -- DO NOT HAND-EDIT.
+% Required packages in preamble: \usepackage{booktabs,threeparttable,array}
+
+% ==================== Table 1 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Harmonic summary of Everglades Stormwater Treatment Area (STA) emergent and submerged macrophyte field cohorts, spatial grouping structure, coordinate tiers, and causal C10 sensor availability.}
+    \label{tab:m5_cohorts_targets}
+    \begin{threeparttable}
+    \scriptsize
+    \begin{tabular}{p{3.0cm} p{1.8cm} p{1.9cm} r r p{2.4cm} p{1.8cm} p{3.6cm}}
+        \toprule
+        \textbf{Cohort / Dataset} & \textbf{STA \& Cell} & \textbf{Date Window} & \textbf{Units (n)} & \textbf{Groups (G)} & \textbf{Coord. Tier} & \textbf{C10 Sensor Avail.} & \textbf{Primary Biophysical \& Hydrologic Targets} \\
+        \midrule
+        PFLUX Emergent Typha & STA2 C1, STA34 C3A & 2015-11 to 2019-10 & 27 & 9 & CENTROID\_FALLBACK (24); CENTROID\_PRIMARY (3) & 22 / 19 & T1--T3 (Dry \& C), T4\_LIVE\_FRAC, Shootbase C \\
+        STA-3/4 MK Biomass (MK2+MK3) & STA34 2A & 2015-10 to 2017-11 & 30 & 15 & STN\_REF (30) & 15 / 15 & T1--T3 (Dry \& C), T4\_LIVE\_FRAC, Dead/Total Shoots, AWD \\
+        STA-3/4 MK Optical + Density Bridge & STA34 2A & 2016-06 to 2018-01 & 85 & 15 & STN\_REF (85) & 66 / 49 & LAI\_2200, Dead/Total Shoots, Live Frac, AWD\_CM \\
+        STA-1W Cattail Extension & STA1W 2A & 2015-09 to 2015-11 & 36 & 18 & PLOT\_GARMIN\_GDB (36) & 14 / 0 & T1--T2 (Dry \& C), LAI\_2200, AWD\_CM (S1/S2 only) \\
+        STA-2 Cell 1 SAV (2015) & STA2 C1 & 2015-11-19 & 12 & 3 & Quadrat (12) & 12 HLS / 12 S2 & Dry Mass, Water Depth (Chara=66.7\%, Org C unverified) \\
+        STA-2 Cell 3 K5 SAV (2016) & STA2 C3 & 2016-09 to 2017-08 & 17 & 2 & Quadrat (17) & 17 HLS / 17 S2 & Recorded Dry Mass (Chara=94.1\%, 16/17 Marl Unresolved) \\
+        Total Audited Field Units & 3 STAs (5 Cells) & 2015-09 to 2019-10 & 207 (178 EAV + 29 SAV) & 57 EAV + 5 SAV & Mixed GPS Tiers & 117 S2 / 83 ALL3 (EAV) & Harmonized EAV + SAV Bio-Optics \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item EAV cohorts originate from phaseL3b2b\_targets\_harmonized.csv (n=178 units); SAV cohorts originate from phaseL3b3a\_r2\_sav\_features.csv (n=29 quadrats).
+        \item Inside PFLUX 2018-2019 harvests, n=89/95 unique Typha quadrats contain complete 5-component dry and measured TC\% records (Fig. 2a); CT\_STA1W\_EXT predates dense PlanetScope coverage (C10\_ALL3 = 0).
+        \item C10 S2/ALL3 gives emergent units passing \ensuremath{\ge}90\% pixel completeness for Sentinel-2 and 3-way S2+S1+PlanetScope intersections, respectively.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table 2 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Remote sensing predictor branches, feature dimensionalities, causal temporal constraints, and ancillary hydrologic inputs evaluated under strict LOSO\_SITE cross-validation.}
+    \label{tab:m5_sensors_models}
+    \begin{threeparttable}
+    \scriptsize
+    \begin{tabular}{p{2.9cm} p{4.2cm} c c p{4.1cm} p{2.9cm}}
+        \toprule
+        \textbf{Stream / Model Family} & \textbf{Spectral / Physical Features Used} & \textbf{Dim (p)} & \textbf{GSD} & \textbf{Temporal Window \& Coverage Notes} & \textbf{Primary Frozen Artifact} \\
+        \midrule
+        S2 Native VSWIR (10/20 m) & B8A (20 m), NDRE1 (B5/B8A), PSRI, NDII (B11), NDSVI, STI & 6 (4) & 10--20 m & 100\% causal (lag \ensuremath{\le} 0 d); baseline multi-spectral SWIR benchmark & phaseL3b2a\_features\_c10\_c20.csv \\
+        PlanetScope 4B (PS2 3 m) & NIR, NDVI, VARI, plus C10/C20 within-circle NIR P90, IQR, CV & 6 & 3 m & Commercial sub-support texture \& high-res benchmark; 0 SWIR/RE & phaseL3b2a\_features\_c10\_c20.csv \\
+        SuperDove Proxy (PS + S2 B5) & PS NIR, PS NDVI + synthetic Red-Edge (S2 B5 + PS B4/NIR) & 4 & 3 m / 20 m & Tests whether 3 m NIR + B5 RE suffices without SWIR or SAR & phaseL3b3b\_producer.py \\
+        Causal GPU SR (3/6 m) \& Tex & SR 6 m B8A, SR NDRE1, SR PSRI, SR NDVI + B8A P90/IQR/CV, NDRE1 IQR & 4 (8 w/ Tex) & 3 m / 6 m & 117 units (58 3-fr, 30 2-fr, 29 1-fr); med r=0.982 (20m), 0.968 (10m) & phaseL3b3a\_r2\_sr\_features\_c10\_c20.csv \\
+        Sentinel-1 Dual-Pol SAR & VV gamma0 (dB), VH gamma0 (dB), VH/VV ratio (dB), RVI & 4 & 10 m & Cloud-free all-weather microwave structure; confounded by AWD without Hydro & phaseL3b2a\_features\_c10\_c20.csv \\
+        Optical+SWIR+S1 Fusion & Branch NIR (SR/PS/S2) + RE (NDRE1) + S2 SWIR (NDII, NDSVI) + S1 (VH, RVI) & 6 (8 w/ Tex) & 3--20 m & Strict p=6 parity between M\_FUSE\_SR\_S2SWIR\_S1 and M\_FUSE\_PS\_S2SWIR\_S1 & phaseL3b3b\_oof\_metrics.csv \\
+        365-d Causal HLS + S1 Phenology & HLS NIR/NDVI/NDMI/NDSVI quantiles, flood frac, S1 365-d mean/std/p90 (+PHENO5) & 5--11 & 10--30 m & 178/178 units covered; HLS 365d clear=3--42, S1=2--33 & phaseL3b3a\_r2\_phenology\_365d.csv \\
+        DBHYDRO NAVD88 + USGS 3DEP 1 m & Inflow/outflow interp stage (ft NAVD88), head drop, 30/90/180d anomalies, 3DEP 1m/10m & 1--6 & Gauge / 1 m & 13 Approved ONEP gauges: 142/142 STA-3/4+2 (+35/36 JUMP = 177/178) & phaseL3b3c\_hydrology\_full\_navd88.csv \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item All predictors enforced causal pre- or same-day imaging (max\_img\_date \ensuremath{\le} harvest\_date) with median edge padding inside GPU Super-Resolution (zero .unmask(0) cliffs).
+        \item Causal SR fidelity computed on masked C10 circular footprints against native S2 patches (phaseL3b3a\_r2\_summary.csv).
+        \item Cross-era domain note: Causal SR (EMO-TSR) was trained on 2022-2024 Sentinel-2 \ensuremath{<}\ensuremath{\rightarrow} 8-band SuperDove (PSB.SD) pairs and decodes 6 m Red-Edge (B5) + B8A, whereas 2016-2019 PlanetScope scenes come from 4-band Dove-Classic (PS2) lacking Red-Edge, with broader visible bandpasses (71/83 = 85.5\% matched C10 units have PS R/G \ensuremath{>} S2 R/G) and occasional unmasked UDM2 cloud-shadow leaks (e.g., 20180122\_152222\_103e).
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table 3 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Physical diagnosis of Phase L3 failure barriers (B1--B7) and quantitative out-of-site (LOSO\_SITE) improvement under Phase L3b-1 target and radiometric reformulation.}
+    \label{tab:m5_barriers_l3b1}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) Verified Physical Uncertainty Barriers (Phases L0--L3c)}\par\smallskip
+    \begin{tabular}{p{3.0cm} p{4.6cm} p{4.6cm} p{3.8cm}}
+        \toprule
+        \textbf{Barrier} & \textbf{Empirical Magnitude} & \textbf{Failure Mechanism} & \textbf{Prescribed Reformulation} \\
+        \midrule
+        B1: Micro-Quadrat Nugget \& GPS Paradox & PF60 P0 collision: S2 20m=51.4\%, SR 6m=43.9\%, PS 3m=9.9\% & PS P0 worsens C10 RMSE (596.5 \ensuremath{\rightarrow} 601.0 g m\ensuremath{^{-2}}); SR (584.7 \ensuremath{\rightarrow} 588.8) & Composite nested C10/C20 clusters + RTK-GNSS \\
+        B2: Standing-Dead Canopy Dilution & n=89 PFLUX: Dead C=45.0\% vs Live=20.2\% (69.0\% canopy NPV) & Senescent stalks elevate Red \& invert NDVI vs Live Biomass (R\ensuremath{^2} \ensuremath{\le} -0.138) & Model Canopy(L+D) C with WA-NIR, Red-Edge \& SWIR \\
+        B3/B4: Scale Mismatch \& Optical Saturation & Mean total C=1713 g C m\ensuremath{^{-2}}; Canopy(L+D)=65.1\%; \ensuremath{>}LAI 3 & Raw 0.25 m\ensuremath{^2} NDVI models fail globally (0/368 L3 non-M0 folds R\ensuremath{^2} \ensuremath{>} 0) & Site-date compositing + Red-Edge (NDRE) + S1 SAR \\
+        B5 + 3DEP: Hidden Basal C \& LiDAR Bias & Shootbase=22.2\% C (380 g C m\ensuremath{^{-2}}); 3DEP bias = +92.7 cm & Optical leaves miss submerged basal stem; naive H - DEM inverts MK\_THIRD (r=-0.656) & Pure DBHYDRO NAVD88 stage + bathymetric bed surveys \\
+        B6: Optical Cloud Loss \& Timing Leakage & 39.7\% optical cloud attrition; legacy post-harvest 3rd frames \& unmask(0) & Corrupts global temporal attention and retrospective-only transfer claims & Causal [t-2..t0] S2+SWIR+S1 fusion + median edge pad \\
+        B7: SAV Water Extinction \& Marl CaCO\ensuremath{_3} & STA-2 C1 NDVI vs depth r=-0.727; C3 K5 16/17 flagged TC!=TOC unresolved & Water absorption overrides SAV reflectance out-of-site (K5 R\ensuremath{^2}=-6.67); +10\% marl C & Separate vascular vs calcifier guilds + HCl-TOC \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Phase L3 Legacy vs. Phase L3b-1 Reformulation Benchmarks (C10 / Site-Date Out-of-Site)}\par\smallskip
+    \begin{tabular}{p{2.2cm} p{2.0cm} p{2.1cm} p{2.7cm} c r r r r}
+        \toprule
+        \textbf{Stage / Cohort} & \textbf{Sensor} & \textbf{Target} & \textbf{Model} & \textbf{n / G} & \textbf{RMSE} & \textbf{R\ensuremath{^2}\_OOF} & \textbf{Spearman \ensuremath{\rho}} & \textbf{p vs M0} \\
+        \midrule
+        Legacy L3 Best & SR\_3m\_RGB & TYPHA\_LIVE\_CARBON\_GCM2 & M1\_OLS\_INDEX & 51 / 9 & 246.0 & -0.038 & NA & 0.703 \\
+        L3b-1 E5 NDVI & S2\_20m\_COARSEST & T1\_LIVE\_DRY & M1\_OLS\_NDVI & 15 / 8 & 450.6 & -0.267 & -0.557 & 0.250 \\
+        L3b-1 E5 NDVI & S2\_10m & T1\_LIVE\_DRY & M1\_OLS\_NDVI & 15 / 8 & 444.1 & -0.230 & -0.604 & 0.320 \\
+        L3b-1 E5 NDVI & PS\_3m & T1\_LIVE\_DRY & M1\_OLS\_NDVI & 15 / 8 & 436.9 & -0.191 & -0.518 & 0.219 \\
+        L3b-1 PF60 NDVI & PS\_3m & T1\_LIVE\_DRY & M1\_OLS\_NDVI & 15 / 8 & 416.8 & -0.138 & -0.471 & 0.320 \\
+        L3b-1 WA-NIR & S2\_20m\_COARSEST & T2\_CANOPY\_LD\_C & M3\_WATER\_ANCHORED\_NIR & 15 / 8 & 269.8 & +0.264 & +0.489 & 0.836 \\
+        L3b-1 WA-NIR & S2\_10m & T2\_CANOPY\_LD\_C & M3\_WATER\_ANCHORED\_NIR & 15 / 8 & 263.7 & +0.297 & +0.468 & 0.898 \\
+        L3b-1 WA-NIR & PS\_3m & T2\_CANOPY\_LD\_C & M3\_WATER\_ANCHORED\_NIR & 15 / 8 & 222.6 & +0.499 & +0.614 & 0.742 \\
+        L3b-1 PF60 WA-NIR & PS\_3m & T2\_CANOPY\_LD\_C & M3\_WATER\_ANCHORED\_NIR & 15 / 8 & 217.2 & +0.538 & +0.664 & 0.617 \\
+        L3b-1 MGE2 Red-Edge & S2\_20m\_COARSEST & T2\_CANOPY\_LD\_C & M5b\_RE\_NDRE\_PSRI & 10 / 6 & 214.4 & +0.625 & +0.794 & 0.219 \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item Panel (a) metrics trace directly to phaseA\_master\_groundtruth.csv (n=89 complete 5-comp PFLUX 2018-19 quadrats), phaseL3b1\_r2\_scale\_geolocation\_diagnostics.csv, phaseL3b3c\_stage\_diagnostics.csv, and phaseL3b3a\_r2\_sav\_features.csv.
+        \item In Panel (b), Legacy L3 Best is the top non-M0 result across all 368 LOCO/LOSO models (phaseL3\_oof\_metrics.csv, E4\_PF\_RGB\_3WAY\_C10); all Phase L3b-1 rows come from phaseL3b1\_r2\_oof\_metrics.csv.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table 4 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Multi-sensor optical+SWIR+SAR fusion skill (LOSO\_SITE) and paired head-to-head comparison of Free Causal Super-Resolution against commercial PlanetScope 3 m and native Sentinel-2.}
+    \label{tab:m5_fusion_sr_vs_ps}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) Key LOSO\_SITE Multi-Sensor Fusion \& Phenology Models (Phase L3b-3b)}\par\smallskip
+    \begin{tabular}{p{3.6cm} p{3.5cm} c r r r r r}
+        \toprule
+        \textbf{Target / Cohort / Support} & \textbf{Model Branch} & \textbf{n / G} & \textbf{RMSE} & \textbf{MAE} & \textbf{R\ensuremath{^2}\_OOF} & \textbf{\ensuremath{\rho}\_OOF} & \textbf{p vs M0} \\
+        \midrule
+        MK57 Dead Shoots (m\ensuremath{^{-2}}) C10 & Causal SR+SWIR+S1 (p=6) & 57 / 15 & 2.24 & 1.77 & +0.500 & +0.711 & 0.014* \\
+        MK57 Dead Shoots (m\ensuremath{^{-2}}) C10 & PS 3 m+SWIR+S1 (p=6) & 57 / 15 & 2.53 & 1.82 & +0.359 & +0.622 & 0.031* \\
+        MK56 Dead Shoots (m\ensuremath{^{-2}}) C20 & Causal SR+SWIR+S1 (p=6) & 56 / 15 & 2.24 & 1.73 & +0.499 & +0.740 & 0.016* \\
+        MK57 Total Shoots (m\ensuremath{^{-2}}) C10 & PS 3 m+SWIR+S1 (p=6) & 57 / 15 & 4.14 & 3.17 & +0.353 & +0.589 & 0.029* \\
+        MK17 Live Frac (T4) C10 & Causal SR+SWIR+S1 (p=6) & 15 / 15 & 0.10 & 0.08 & +0.487 & +0.621 & 0.130 \\
+        MK17 Live Frac (T4) C10 & PS 4-Band Full (p=6) & 15 / 15 & 0.20 & 0.17 & -0.930 & -0.114 & 0.145 \\
+        MK17 Live Frac (T4) C20 & PS 3 m+SWIR+S1 (p=6) & 15 / 15 & 0.09 & 0.07 & +0.580 & +0.821 & 0.017* \\
+        MK17 Live Frac (T4) C20 & Causal SR+SWIR+S1 (p=6) & 15 / 15 & 0.10 & 0.08 & +0.494 & +0.643 & 0.107 \\
+        MK17 Canopy C (g C m\ensuremath{^{-2}}) C20 & PS 3 m+SWIR+S1 (p=6) & 15 / 15 & 548.19 & 382.12 & +0.199 & +0.418 & 0.184 \\
+        MK LAI-2200 C10 & Causal SR+SWIR+S1 (p=6) & 20 / 13 & 1.05 & 0.87 & -0.070 & -0.520 & 0.859 \\
+        PFLUX Canopy C (g C m\ensuremath{^{-2}}) C10 & Causal SR WA-NIR (p=1) & 19 / 9 & 285.20 & 234.63 & +0.469 & +0.679 & 0.453 \\
+        PFLUX19 Canopy C (+PHENO5) & SR+SWIR+S1+PHENO5 (p=11) & 19 / 9 & 216.43 & 178.06 & +0.694 & +0.844 & 0.184 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Paired Head-to-Head Exact Group Permutation Tests: Free Causal SR vs. PlanetScope / Native S2 (Fig. 3b)}\par\smallskip
+    \begin{tabular}{p{2.9cm} p{3.5cm} r r r c r l}
+        \toprule
+        \textbf{Target / Support} & \textbf{Paired Contrast (A vs B)} & \textbf{RMSE\_A} & \textbf{RMSE\_B} & \textbf{\ensuremath{\Delta}RMSE \%} & \textbf{Group Wins} & \textbf{p\_mse (2\textasciicircum{}G)} & \textbf{Verdict} \\
+        \midrule
+        Dead Shoots C10 & SR+FUSE vs PS+FUSE & 2.24 & 2.53 & -11.7\% & 12/15 & 0.020* & SR wins* \\
+        Dead Shoots C20 & SR+FUSE vs PS+FUSE & 2.24 & 2.54 & -11.6\% & 13/15 & 0.031* & SR wins* \\
+        Dead Shoots C10 & SR+FUSE vs S2+FUSE & 2.32 & 2.46 & -6.0\% & 9/15 & 0.126 & Parity \\
+        Live Frac MK17 C10 & SR RE+PSRI vs PS 4B & 0.15 & 0.20 & -25.1\% & 13/15 & 0.015* & SR wins* \\
+        Live Frac MK17 C10 & SR+FUSE vs PS+FUSE & 0.10 & 0.14 & -28.8\% & 11/15 & 0.019* & SR wins* \\
+        MK LAI-2200 C10 & SR+FUSE vs PS+FUSE & 1.05 & 1.07 & -2.1\% & 9/13 & 0.040* & SR wins* \\
+        MK LAI-2200 C20 & SR+Tex+FUSE vs S2+FUSE & 1.04 & 1.06 & -1.6\% & 8/15 & 0.778 & Parity \\
+        PFLUX Canopy C C20 & SR+FUSE vs PS+FUSE & 390.38 & 404.93 & -3.6\% & 8/9 & 0.062 & Parity \\
+        Live Frac MK17 C20 & SR+FUSE vs PS+FUSE & 0.10 & 0.09 & +9.8\% & 4/15 & 0.631 & Parity \\
+        Canopy C MK17 C20 & SR+FUSE vs PS+FUSE & 629.03 & 548.19 & +14.7\% & 2/15 & 0.008** & PS wins* \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item All metrics computed strictly out-of-site (LOSO\_SITE) using Ridge regression; FUSE\_SR\_VS\_FUSE\_PS maintains strict p=6 parity (phaseL3b3b\_oof\_metrics.csv \& phaseL3b3b\_paired\_comparisons.csv).
+        \item Negative \ensuremath{\Delta}RMSE \% and p\_mse \ensuremath{<} 0.05 (* p\ensuremath{<}0.05, ** p\ensuremath{<}0.01) indicate statistically significant error reduction by Free Causal SR over comparator B via exact/MC 2\textasciicircum{}G group sign-flip test.
+        \item Cross-era virtual SuperDove hindcasting interpretation: SR \ensuremath{>} PS gains occur in multi-date, multi-satellite PS2 cohorts (MK57: 16 scenes / 13 satellites, r(PS, S2 B8A)=+0.708 vs SR +0.971; PFLUX: 11 scenes / 11 satellites, r=+0.727 vs +0.911) and via SR's 6 m Red-Edge (B5, absent on PS2) + 3-frame temporal denoising. Within single-campaign MK17 (3 scenes / 3 satellites, r(PS, S2 B8)=+0.932), native 3 m PS retains the C20 Canopy C lead (+14.7\% SR penalty, p=0.008). Against modern 2022+ 8-band SuperDove, Causal SR remains bounded as a cost-free proxy pending post-2022 and out-of-basin field benchmarks.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table 5 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{DBHYDRO NAVD88 water-stage validation, flooded-marsh USGS 3DEP 1 m NIR LiDAR bias, hydrologic ablation gains, and paired Causal SR vs. PlanetScope comparisons under real stage.}
+    \label{tab:m5_dbhydro_lidar}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) Field Water Depth (AWD) Truth Audit: Pure DBHYDRO Stage vs. Naive Stage - USGS 3DEP 1 m DEM}\par\smallskip
+    \begin{tabular}{p{3.6cm} r r r r r r p{3.6cm}}
+        \toprule
+        \textbf{Evaluation Subset} & \textbf{n} & \textbf{r (Pure Stage)} & \textbf{\ensuremath{\rho} (Pure Stage)} & \textbf{r (H - 3DEP)} & \textbf{\ensuremath{\rho} (H - 3DEP)} & \textbf{Median Bias (AWD - Est)} & \textbf{Key Finding} \\
+        \midrule
+        All MK Density + Biomass (n=90) & 90 & +0.918 & +0.918 & +0.309 & +0.247 & +92.7 cm & Stage-only LOSO R\ensuremath{^2}=+0.810 (7.22 cm, p=\ensuremath{<}0.0001) \\
+        Pre-May 2017 Legacy Window (n=45) & 45 & +0.921 & +0.928 & +0.400 & +0.422 & +92.8 cm & NIR LiDAR reflects water/thatch surface \\
+        Post-May 2017 Unlocked DBHYDRO (n=45) & 45 & +0.907 & +0.900 & +0.083 & +0.012 & +92.7 cm & NIR LiDAR reflects water/thatch surface \\
+        MK\_THIRD 2017 Biomass Only (n=15) & 15 & +0.741 & +0.782 & -0.656 & -0.704 & +92.7 cm & Naive H-DEM inverts to negative correlation \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Hydrologic Ablation Impact Relative to No-Hydrology Base Model (LOSO\_SITE)}\par\smallskip
+    \begin{tabular}{p{3.7cm} c r r p{2.9cm} r r r}
+        \toprule
+        \textbf{Cohort / Target / Base Model} & \textbf{n / G} & \textbf{Base R\ensuremath{^2}} & \textbf{+3DEP 1 m R\ensuremath{^2} (p)} & \textbf{Best Hydro Variant} & \textbf{Best R\ensuremath{^2}\_OOF} & \textbf{Best RMSE} & \textbf{p vs Base} \\
+        \midrule
+        MK90 Water Depth (365d HLS+S1) & 90 / 15 & +0.495 & +0.512 (0.170) & +DBHYDRO\_LEGACY\_DEMDEPTH & +0.799** & 7.42 & 0.003** \\
+        MK90 Dead Shoots (S1 SAR Only) & 90 / 15 & +0.007 & +0.280 (0.071) & +DBHYDRO\_LEGACY\_DEMDEPTH & +0.297 & 2.59 & 0.111 \\
+        MK57 C10 Dead Shoots (SR+SWIR+S1) & 57 / 15 & +0.500 & +0.465 (0.003) & +DBHYDRO\_LEGACY\_DEMDEPTH & +0.620 & 1.95 & 0.092 \\
+        MK56 C20 Dead Shoots (SR+SWIR+S1) & 56 / 15 & +0.499 & +0.462 (0.017) & +DBHYDRO\_LEGACY\_DEMDEPTH & +0.663* & 1.84 & 0.029* \\
+        MK17 C20 Live Leaf C (PS+SWIR+S1) & 15 / 15 & -0.474 & -0.262 (0.566) & +DBHYDRO\_HYDROPERIOD & +0.656* & 57.73 & 0.022* \\
+        MK17 C20 Live Leaf C (S2+SWIR+S1) & 15 / 15 & -0.219 & -0.059 (0.968) & +DBHYDRO\_LEGACY\_DEMDEPTH & +0.594* & 62.77 & 0.038* \\
+        Pooled C20 Total AG C (SR+SWIR+S1) & 33 / 24 & +0.075 & +0.081 (0.504) & +DBHYDRO\_LEGACY\_DEMDEPTH & +0.230* & 467.23 & 0.016* \\
+        Pooled C20 Shootbase C* (SR+SWIR+S1) & 33 / 24 & +0.522 & +0.474 (0.132) & +DBHYDRO\_STAGE\_+3DEP & +0.689* & 107.55 & 0.029* \\
+        Pooled57 Live Frac (365d HLS+S1) & 57 / 24 & +0.221 & +0.228 (0.958) & +DBHYDRO\_LEGACY\_DEMDEPTH & +0.376* & 0.11 & 0.019* \\
+        PFLUX19 Canopy C (SR+PHENO5 Bound) & 19 / 9 & +0.694 & +0.496 (0.105) & +SAT\_AWD\_HAT\_OOF & +0.611 & 244.15 & 0.223 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(c) Paired Causal SR vs. PlanetScope / Native S2 Ranking Conditioned on Real DBHYDRO Stage}\par\smallskip
+    \begin{tabular}{p{3.8cm} p{2.4cm} r r r c r}
+        \toprule
+        \textbf{Target \& Condition} & \textbf{Contrast (A vs B)} & \textbf{RMSE\_A} & \textbf{RMSE\_B} & \textbf{\ensuremath{\Delta}RMSE \%} & \textbf{Group Wins} & \textbf{p\_mse} \\
+        \midrule
+        Dead Shoots C10 (+Stage) & SR vs PS 3 m & 2.12 & 2.53 & -16.4\% & 11/15 & 0.017* \\
+        Dead Shoots C20 (+Stage) & SR vs PS 3 m & 2.14 & 2.56 & -16.6\% & 11/15 & 0.002** \\
+        Dead Shoots C10 (+Stage) & SR vs Native S2 & 2.12 & 2.49 & -15.0\% & 11/15 & 0.016* \\
+        Total Shoots C20 (+Stage) & SR vs Native S2 & 4.27 & 4.32 & -1.2\% & 11/15 & 0.009** \\
+        Pooled Canopy C C10 (+Stage) & SR vs PS 3 m & 459.72 & 496.77 & -7.5\% & 17/24 & 0.033* \\
+        Pooled Canopy C C20 (+Stage) & SR vs Native S2 & 459.54 & 496.27 & -7.4\% & 14/24 & 0.023* \\
+        Pooled Live Frac C20 (+Stage) & SR vs PS 3 m & 0.12 & 0.14 & -13.2\% & 18/24 & 0.014* \\
+        MK17 Live C C20 (+Hydroperiod) & SR vs PS 3 m & 106.56 & 57.73 & +84.6\% & 7/15 & 0.043* \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item Stage series parsed exclusively from Approved ('A') ONEP NAVD88 daily means in sfwmd-data-202611231758.csv (phaseL3b3c\_stage\_diagnostics.csv).
+        \item * Pooled Shootbase C includes the station-level is\_mk\_station protocol offset covariate in BASE (PFLUX 327.8 vs MK\_THIRD 52.7 g C m\ensuremath{^{-2}}); within-cohort submerged Shootbase C remains unrecoverable (R\ensuremath{^2} = -0.080).
+        \item In small-sample PFLUX19 (n=19, G=9), appending stage covariates to SR+PHENO5 induces overfitting (honest negative bound: +0.694 to +0.065, p=0.004 vs Base).
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table 6 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Operational regime screening accuracy (Phase L3b-4), empirical gating scorecard for continuous Phase L4 landscape carbon mapping, and Section 14 agency co-design SOP summary.}
+    \label{tab:m5_regimes_sops_gates}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) Phase L3b-4 Operational Management Regime Classification (LOSO\_SITE)}\par\smallskip
+    \begin{tabular}{p{2.7cm} p{2.1cm} p{2.5cm} c p{1.6cm} r r r r r p{2.1cm}}
+        \toprule
+        \textbf{Task} & \textbf{Cohort (Sup)} & \textbf{Model} & \textbf{n / G} & \textbf{Class Counts} & \textbf{bAcc} & \textbf{Macro-F1} & \textbf{\ensuremath{\kappa}} & \textbf{AUC} & \textbf{p\_Brier} & \textbf{Status} \\
+        \midrule
+        High Dead Shoots (\ensuremath{>}median) & MK\_DENSITY\_S2ALL (C20) & M\_FUSE\_SR\_TEX\_S2SWIR\_S1 & 73 / 15 & pos=36/neg=37 & 0.808 & 0.808 & +0.616 & 0.821 & 0.026* & CLEARED (\ensuremath{\ge}0.70, p\ensuremath{<}0.05) \\
+        High Dead Shoots (All90 365d) & MK\_DENSITY\_ALL90 (C10) & M\_PHENO\_HLS\_365D\_ALL & 90 / 15 & pos=45/neg=45 & 0.756 & 0.756 & +0.511 & 0.777 & 0.032* & CLEARED (\ensuremath{\ge}0.70, p\ensuremath{<}0.05) \\
+        Thatch Alert (T4 \ensuremath{<} 0.30) & POOLED\_ALL3 (C20) & M\_S2\_NATIVE\_VSWIR & 33 / 24 & pos=17/neg=16 & 0.730 & 0.726 & +0.457 & 0.776 & 0.026* & CLEARED (\ensuremath{\ge}0.70, p\ensuremath{<}0.05) \\
+        Thatch Alert (MK17 T4 \ensuremath{<} 0.30) & MK2017\_ALL3 (C20) & M\_FUSE\_PS\_S2SWIR\_S1 & 15 / 15 & pos=11/neg=4 & 0.580 & 0.583 & +0.189 & 0.818 & 0.769 & GATED (\ensuremath{<}0.70 / NS) \\
+        Canopy 3-Class Terciles & MK2017\_ALL3 (C20) & M\_FUSE\_SR\_TEX\_S2SWIR\_S1 & 15 / 15 & c0=5/c1=5/c2=5 & 0.600 & 0.479 & +0.400 & NA & 0.602 & GATED (\ensuremath{<}0.70 / NS) \\
+        High Canopy (\ensuremath{>}1000 g C m\ensuremath{^{-2}}) & MK2017\_ALL3 (C20) & M\_FUSE\_PS\_S2SWIR\_S1 & 15 / 15 & pos=5/neg=10 & 0.550 & 0.550 & +0.100 & 0.600 & 0.692 & GATED (\ensuremath{<}0.70 / NS) \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Empirical Phase L4 Continuous Landscape Mapping Gate Scorecard (Fig. 6b)}\par\smallskip
+    \begin{tabular}{p{2.9cm} p{3.3cm} c r r p{2.5cm} p{3.3cm}}
+        \toprule
+        \textbf{Capability / Benchmark} & \textbf{Best Model \& Support} & \textbf{n / G} & \textbf{R\ensuremath{^2}\_OOF} & \textbf{RMSE\_OOF} & \textbf{Gate Decision} & \textbf{Operational Interpretation} \\
+        \midrule
+        AWD Water Depth (MK74) & M\_FUSE\_SR+DBHYDRO (C10) & 74 / 15 & +0.830 & 6.84 cm & TIER 1--2 CLEARED & Operational within-STA hydrology \\
+        PFLUX Canopy C (L+D) & M\_FUSE\_SR+PHENO5 (C10) & 19 / 9 & +0.694 & 216.4 g C m\ensuremath{^{-2}} & TIER 2 CONDITIONAL & Within-cohort only (no stage add-on) \\
+        Dead Shoot Density (MK56) & M\_FUSE\_SR+DBHYDRO (C20) & 56 / 15 & +0.663 & 1.84 m\ensuremath{^{-2}} & TIER 1 CLEARED & Causal SR beats PS 3 m (p=0.002) \\
+        MK17 Live Leaf C & M\_FUSE\_PS+Hydroperiod (C20) & 15 / 15 & +0.656 & 57.7 g C m\ensuremath{^{-2}} & TIER 1 CLEARED & Cohort-specific w/ hydroperiod (p=0.022) \\
+        Live Biomass Fraction (T4) & M\_FUSE\_PS (C20; SR C10=+0.487) & 15 / 15 & +0.580 & 0.09 & TIER 1 CLEARED & Supports operational thatch alerts \\
+        Pooled Total AG C & M\_FUSE\_PS+DBHYDRO (C20) & 33 / 24 & +0.235 & 465.7 g C m\ensuremath{^{-2}} & TIER 3 GATED (L4 WITHHELD) & Cross-cell carbon fails R\ensuremath{^2} \ensuremath{\ge} 0.50 \\
+        Pooled Canopy C & M\_FUSE\_PS+DBHYDRO (C20) & 33 / 24 & +0.136 & 441.5 g C m\ensuremath{^{-2}} & TIER 3 GATED (L4 WITHHELD) & Cannot bridge protocol/cohort variance \\
+        Zero-Shot Cross-STA Transfer & MK\_THIRD\_S1\ensuremath{\rightarrow}PFLUX\_S1 (M\_S1\_DUALPOL\_RIDGE) & 15 \ensuremath{\rightarrow} 24 & +0.069 & 331.8 g C m\ensuremath{^{-2}} & TIER 3 GATED (L4 WITHHELD) & Zero-shot transfer unviable \\
+        Within-Cohort Shootbase C & M\_PHENO\_HLS\_S1\_365D (PFLUX27) & 27 / 9 & -0.080 & 133.4 g C m\ensuremath{^{-2}} & TIER 3 GATED (L4 WITHHELD) & Submerged stem blind to optical RS \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(c) Section 14 Agency Field-to-Satellite Co-Design SOP Mapping}\par\smallskip
+    \begin{tabular}{p{1.9cm} p{1.6cm} p{5.9cm} p{2.0cm} p{4.0cm}}
+        \toprule
+        \textbf{SOP Group} & \textbf{Barriers Fixed} & \textbf{Mandatory Sampling / Processing Upgrade} & \textbf{Gate Link} & \textbf{Primary Scientific Payoff} \\
+        \midrule
+        SOP 1 \& 2 & B1, B3 & Sub-m RTK-GNSS (\ensuremath{\le}0.3--0.5 m) nested 4--5 subplot C10/C20 clusters + full-footprint cover/0.0 log & Tier 0 / Tier 3 & Bounds GPS mismatch \& mixed-cover bias \\
+        SOP 3 & B7 & Acid-fumigated HCl-TOC (+TIC) for calcifiers/marl + immutable digital wet/tare/lab UUIDs & Tier 0 & Prevents +10\% inorganic CaCO\ensuremath{_3} C inflation \\
+        SOP 4 \& 5 & B4, B6 & Harvest 0--5 d AFTER clear-sky pass (lag \ensuremath{\le} 0) across \ensuremath{\ge}15--20 sites (\ensuremath{>}200 m apart) down to 0 g/m\ensuremath{^2} water & Tier 1 / Tier 2 & Eliminates causal leakage \& stabilizes 0 anchor \\
+        SOP 6 \& 7 & B5, B6 & \ensuremath{\ge}20 m levee buffer + DBHYDRO NAVD88 stage/bathymetry + causal [t-2..t0] S2+SWIR+S1 + median pad & Tier 1 / Tier 2 & Fixes 3DEP +92.7 cm bias \& SR tile cliffs \\
+        SOP 8 \& Tier B & B3--B7 & Strict geographic holdout basins + UAS-LiDAR/SWIR + NISAR L-band + Hyperspectral + bed leveloggers & Tier 2 \ensuremath{\rightarrow} Tier 3 & Required to unlock Phase L4 landscape C maps \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item Panel (a) metrics from phaseL3b3b\_regime\_classification.csv; binary classifiers clearing bAcc \ensuremath{\ge} 0.70 and p\_Brier \ensuremath{<} 0.05 satisfy Tier 1 operational screening.
+        \item Panel (b) cross-verifies Fig. 6b directly against phaseL3b3c\_hydrology\_ablation.csv, phaseL3b3c\_oof\_metrics.csv, phaseL3b3b\_oof\_metrics.csv, and phaseL3b2b\_transfer\_and\_hydrology.csv.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table S1 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Inventory, temporal coverage, datum verification (NAVD88 vs. NGVD29), and parallel culvert consistency across the 13 SFWMD DBHYDRO ONEP stage gauges.}
+    \label{tab:m5_s1_dbhydro}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) Approved ('A') ONEP NAVD88 Daily Stage Series Parsed from sfwmd-data-202611231758.csv}\par\smallskip
+    \begin{tabular}{l l p{2.3cm} p{2.2cm} r p{2.8cm} c r r}
+        \toprule
+        \textbf{Station} & \textbf{TS ID} & \textbf{STA \& Cell} & \textbf{Hydraulic Role} & \textbf{Valid Days} & \textbf{Date Span} & \textbf{Stage Range (ft)} & \textbf{NAVD88-NGVD29} & \textbf{Barrel Spread} \\
+        \midrule
+        G329B\_T & 41659 & STA-2 Cell 1 & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 10.56--14.38 & NA (No legacy file) & Single gauge \\
+        G330A\_H & 42457 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.84 & NA (No legacy file) & 0.73 cm \\
+        G330B\_H & 41646 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.84 & NA (No legacy file) & 0.73 cm \\
+        G330C\_H & 41648 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.79 & NA (No legacy file) & 0.73 cm \\
+        G330D\_H & 41650 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.60--12.77 & NA (No legacy file) & 0.73 cm \\
+        G330E\_H & 41652 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.77 & NA (No legacy file) & 0.73 cm \\
+        G377B\_T & 41976 & STA-3/4 Cell 2A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 7.43--13.02 & -1.441 ft & 0.70 cm \\
+        G377D\_T & 41978 & STA-3/4 Cell 2A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 7.43--13.03 & -1.441 ft & 0.70 cm \\
+        G378C\_H & 67456 & STA-3/4 Cell 2A & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 8.32--12.32 & -1.450 ft & 0.70 cm \\
+        G378E\_H & 67462 & STA-3/4 Cell 2A & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 8.36--12.34 & -1.451 ft & 0.70 cm \\
+        G380B\_T & 41981 & STA-3/4 Cell 3A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 9.75--12.70 & NA (No legacy file) & 1.16 cm \\
+        G380E\_T & 41983 & STA-3/4 Cell 3A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 9.82--12.79 & NA (No legacy file) & 1.16 cm \\
+        G384C\_H & 67468 & STA-3/4 Cell 3A & Outflow Headwater & 2100 & 2015-01-01 to 2020-11-22 & 9.38--12.22 & NA (No legacy file) & Single gauge \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Cell-Level Hydraulic Head Drop \& Stage--DEM Summary}\par\smallskip
+    \begin{tabular}{p{2.9cm} p{2.3cm} p{2.6cm} r p{2.5cm} p{2.5cm} p{2.5cm}}
+        \toprule
+        \textbf{Audit Section} & \textbf{Scope ID} & \textbf{Station / Cohort} & \textbf{Units (n)} & \textbf{Metric 1} & \textbf{Metric 2} & \textbf{Metric 3} \\
+        \midrule
+        CELL\_HYDROLOGY\_SUMMARY & STA2\_C1 & STA2\_C1 & 9 & med\_H\_navd88\_ft=12.56 & med\_head\_drop\_ft=1.08 & med\_est\_depth\_dem\_cm=21.05 \\
+        CELL\_HYDROLOGY\_SUMMARY & STA34\_2A & STA34\_2A & 115 & med\_H\_navd88\_ft=10.21 & med\_head\_drop\_ft=0.77 & med\_est\_depth\_dem\_cm=-11.87 \\
+        CELL\_HYDROLOGY\_SUMMARY & STA34\_C3A & STA34\_C3A & 18 & med\_H\_navd88\_ft=10.62 & med\_head\_drop\_ft=1.23 & med\_est\_depth\_dem\_cm=-16.14 \\
+        SAV\_STA2\_C1\_CHECK & SAV\_STA2\_C1\_2015 & G329B\_T\_to\_G330\_H & 12 & med\_field\_water\_depth\_cm=63.50 & med\_est\_depth\_dem\_cm=96.14 & med\_dem\_1m\_m=2.85 \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item All 13 ONEP series carry APPROVAL\_STATUS='A', PARAMETER='STG', FREQUENCY='DA', STATISTIC='MEAN', UNITS='ft NAVD88'.
+        \item NAVD88 minus NGVD29 offset (-1.441 to -1.451 ft at STA-3/4) confirms zero double-datum shift between legacy Cell 2A CSVs and DBHYDRO Insights export.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table S2 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Complete 10 \ensuremath{\times} 9 Phase L3b-3b out-of-site (LOSO\_SITE) R\ensuremath{^2}\_OOF and Spearman \ensuremath{\rho} skill matrix matching Figure 3a.}
+    \label{tab:m5_s2_l3b3b_matrix}
+    \begin{threeparttable}
+    \tiny
+    \begin{tabular}{p{3.0cm} c c c c c c c c c}
+        \toprule
+        \textbf{Model Branch} & \textbf{PFLUX C10 Canopy C} & \textbf{MK17 C10 Live Frac} & \textbf{MK17 C20 Live Frac} & \textbf{MK17 C20 Canopy C} & \textbf{MK LAI C10} & \textbf{MK LAI C20} & \textbf{MK57 C10 Dead Shoots} & \textbf{MK56 C20 Dead Shoots} & \textbf{MK57 C10 Total Shoots} \\
+        \midrule
+        S2 Native VSWIR (10/20 m) & -0.127 (-0.30) & +0.303 (+0.60) & +0.403 (+0.65) & -0.191 (+0.41) & -0.303 (-0.26) & -3.475 (-0.25) & +0.352* (+0.60) & +0.348* (+0.59) & +0.296* (+0.52) \\
+        PlanetScope 4-Band (3 m) & -0.130 (-0.61) & -0.930 (-0.11) & +0.117 (+0.49) & +0.159 (+0.50) & -0.050 (+0.31) & +0.066 (+0.20) & +0.257 (+0.53) & +0.275 (+0.56) & +0.244 (+0.51) \\
+        SuperDove Proxy (PS + S2 B5) & -0.086 (-0.65) & +0.077 (+0.54) & +0.235 (+0.70) & -0.222 (-0.05) & -0.530 (-0.64) & -0.427 (-0.51) & +0.150 (+0.38) & +0.182 (+0.42) & +0.126 (+0.42) \\
+        Causal SR (RE + PSRI, 3/6 m) & -0.208 (-0.16) & -0.083 (+0.53) & +0.215 (+0.63) & +0.161 (+0.40) & -0.239 (-0.25) & -0.226 (-0.25) & +0.467* (+0.64) & +0.484* (+0.66) & +0.330 (+0.53) \\
+        Causal SR + Sub-Support Tex & -0.265 (-0.21) & +0.281 (+0.51) & -0.057 (+0.32) & -0.348 (+0.15) & -0.273 (-0.04) & -0.277 (-0.18) & +0.463* (+0.65) & +0.414* (+0.62) & +0.343* (+0.56) \\
+        S2 Native + S1 SAR & -0.107 (-0.33) & +0.268 (+0.60) & +0.399 (+0.59) & +0.141 (+0.30) & -0.085 (-0.56) & -0.078 (-0.55) & +0.378* (+0.64) & +0.379* (+0.65) & +0.343* (+0.58) \\
+        PS 3 m + S2 SWIR + S1 SAR & -0.205 (-0.56) & -0.011 (+0.42) & +0.580* (+0.82) & +0.199 (+0.42) & -0.117 (-0.59) & -0.103 (-0.57) & +0.359* (+0.62) & +0.359* (+0.63) & +0.353* (+0.59) \\
+        SuperDove + S2 SWIR + S1 SAR & -0.016 (-0.59) & -0.368 (-0.35) & -0.169 (+0.24) & -0.322 (+0.02) & -0.496 (-0.62) & -0.121 (-0.59) & +0.356* (+0.63) & +0.345* (+0.62) & +0.344* (+0.58) \\
+        Causal SR + S2 SWIR + S1 SAR & -0.325 (-0.31) & +0.487 (+0.62) & +0.494 (+0.64) & -0.054 (+0.28) & -0.070 (-0.52) & -0.062 (-0.45) & +0.500* (+0.71) & +0.499* (+0.74) & +0.310 (+0.56) \\
+        Causal SR+Tex + SWIR + S1 & -0.447 (-0.33) & +0.225 (+0.49) & +0.038 (+0.44) & -0.180 (+0.35) & -0.044 (-0.36) & -0.031 (-0.37) & +0.424* (+0.69) & +0.436* (+0.71) & +0.282 (+0.54) \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item Cell format: R\ensuremath{^2}\_OOF (Spearman \ensuremath{\rho}); asterisk (*) denotes exact/MC 2\textasciicircum{}G p \ensuremath{<} 0.05 vs fold-mean baseline M0.
+        \item The accompanying long-format Table\_S2\_Full\_L3b3b\_10x9\_Skill\_Matrix.csv provides full 6-decimal R\ensuremath{^2}\_OOF, RMSE, MAE, Bias, \ensuremath{\rho}, and p\_vs\_M0 across all 90 cells (phaseL3b3b\_oof\_metrics.csv).
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table S3 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Complete 10 \ensuremath{\times} 7 Phase L3b-3c hydrologic feature ablation matrix (LOSO\_SITE R\ensuremath{^2}\_OOF and p vs. Base model) matching Figure 4b.}
+    \label{tab:m5_s3_l3b3c_ablation}
+    \begin{threeparttable}
+    \tiny
+    \begin{tabular}{p{3.6cm} c c c c c c c}
+        \toprule
+        \textbf{Cohort / Target / Base Model} & \textbf{Base (No Hydro)} & \textbf{+3DEP 1 m DEM} & \textbf{+DBHYDRO Pure Stage} & \textbf{+DBHYDRO Hydroperiod} & \textbf{+DB Stage + 3DEP} & \textbf{+DB Legacy H-DEM} & \textbf{+SAT\_AWD (Nested OOF)} \\
+        \midrule
+        MK90 Water Depth (365d HLS+S1) & +0.495 (Ref) & +0.512 (0.170) & +0.768** (0.001) & +0.776** (0.0009) & +0.773** (0.005) & +0.799** (0.003) & +0.491 (0.692) \\
+        MK90 Dead Shoots (S1 SAR Only) & +0.007 (Ref) & +0.280 (0.071) & +0.228 (0.197) & +0.210 (0.223) & +0.284* (0.045) & +0.297 (0.111) & +0.261* (0.034) \\
+        MK57 C10 Dead Shoots (SR+SWIR+S1) & +0.500 (Ref) & +0.465** (0.003) & +0.553 (0.420) & +0.539 (0.580) & +0.608 (0.125) & +0.620 (0.092) & +0.494 (0.604) \\
+        MK56 C20 Dead Shoots (SR+SWIR+S1) & +0.499 (Ref) & +0.462* (0.017) & +0.546 (0.372) & +0.532 (0.517) & +0.617 (0.091) & +0.663* (0.029) & +0.488 (0.429) \\
+        MK17 C20 Live Leaf C (PS+SWIR+S1) & -0.474 (Ref) & -0.262 (0.566) & -0.092 (0.383) & +0.656* (0.022) & -0.088 (0.381) & +0.402 (0.063) & -0.269 (0.995) \\
+        MK17 C20 Live Leaf C (S2+SWIR+S1) & -0.219 (Ref) & -0.059 (0.968) & -0.014 (0.627) & -0.362 (0.845) & -0.440 (0.648) & +0.594* (0.038) & -0.058 (0.996) \\
+        Pooled C20 Total AG C (SR+SWIR+S1, n=33) & +0.075 (Ref) & +0.081 (0.504) & +0.126 (0.385) & +0.200* (0.031) & +0.210* (0.017) & +0.230* (0.016) & +0.041 (0.310) \\
+        Pooled C20 Shootbase C* (SR+SWIR+S1, n=33) & +0.522 (Ref) & +0.474 (0.132) & +0.637 (0.102) & +0.603 (0.274) & +0.689* (0.029) & +0.684* (0.027) & +0.552 (0.743) \\
+        Pooled57 Live Frac (365d HLS+S1) & +0.221 (Ref) & +0.228 (0.958) & +0.288 (0.208) & +0.340 (0.110) & +0.304 (0.153) & +0.376* (0.019) & +0.230 (0.793) \\
+        PFLUX19 Canopy C (SR+PHENO5 Bound) & +0.694 (Ref) & +0.496 (0.105) & +0.065** (0.004) & +0.001** (0.004) & +0.151 (0.086) & +0.074* (0.031) & +0.611 (0.223) \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item Cell format: R\ensuremath{^2}\_OOF (p\_mse vs Base row); * p \ensuremath{<} 0.05. Matches Figure 4b heatmap verbatim (phaseL3b3c\_hydrology\_ablation.csv).
+        \item Table\_S3\_Full\_L3b3c\_Hydrology\_Ablation\_Matrix.csv provides the 70-row long-format table with RMSE\_OOF and \ensuremath{\Delta}RMSE\_vs\_base.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}
+
+% ==================== Table S4 ====================
+\begin{table*}[htbp]
+    \centering
+    \caption{Submerged aquatic vegetation (SAV) water-column attenuation and Chara carbonate bias, GEDI L2A hit sparsity, and zero-shot cross-STA/cross-cohort transfer ceilings.}
+    \label{tab:m5_s4_sav_gedi_transfer}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) SAV Water-Column Light Extinction Correlations \& Out-of-Site Models (STA-2 Cells 1 \& 3)}\par\smallskip
+    \begin{tabular}{p{2.3cm} c p{2.4cm} p{2.7cm} c r r r r}
+        \toprule
+        \textbf{SAV Cohort} & \textbf{Eval Mode} & \textbf{Target} & \textbf{Feature / Model} & \textbf{n / G} & \textbf{r / RMSE} & \textbf{\ensuremath{\rho}} & \textbf{LOSO R\ensuremath{^2}} & \textbf{Chara Rate} \\
+        \midrule
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & hls\_nir & 12 / 3 & r=-0.555 & -0.660 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & hls\_nir & 12 / 3 & r=-0.866 & -0.874 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & hls\_ndvi & 12 / 3 & r=-0.727 & -0.709 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & hls\_ndvi & 12 / 3 & r=-0.887 & -0.874 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & hls\_mndwi & 12 / 3 & r=+0.543 & +0.667 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & hls\_mndwi & 12 / 3 & r=+0.884 & +0.825 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & WATER\_DEPTH\_CM & lyzenga\_lnG\_over\_lnB & 12 / 3 & r=-0.206 & -0.028 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & CORR & DRY\_G\_M2 & lyzenga\_lnG\_over\_lnB & 12 / 3 & r=-0.578 & -0.476 & NA (Corr) & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & LOSO\_OOF & SAV\_DRY\_G\_M2 & HLS\_RAW & 12 / 3 & RMSE=180.0 & +0.867 & +0.791 & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & LOSO\_OOF & SAV\_DRY\_G\_M2 & HLS\_LYZENGA & 12 / 3 & RMSE=198.4 & +0.545 & +0.747 & 0.6667 \\
+        SAV\_STA2\_C1\_2015 & LOSO\_OOF & SAV\_DRY\_G\_M2 & HLS\_PLUS\_DEPTH & 12 / 3 & RMSE=190.2 & +0.671 & +0.767 & 0.6667 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & hls\_nir & 17 / 2 & r=+0.373 & +0.335 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & hls\_ndvi & 17 / 2 & r=+0.096 & +0.374 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & hls\_mndwi & 17 / 2 & r=-0.513 & -0.352 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & CORR & RECORDED\_DRY\_G\_M2\_SUM & lyzenga\_lnG\_over\_lnB & 17 / 2 & r=+0.254 & +0.190 & NA (Corr) & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & LOSO\_OOF & RECORDED\_DRY\_G\_M2\_SUM & HLS\_RAW & 17 / 2 & RMSE=400.9 & +0.185 & -6.666 & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & LOSO\_OOF & RECORDED\_DRY\_G\_M2\_SUM & HLS\_LYZENGA & 17 / 2 & RMSE=159.2 & +0.568 & -0.208 & 0.9412 \\
+        SAV\_STA2\_C3\_K5 & LOSO\_OOF & RECORDED\_DRY\_G\_M2\_SUM & HLS\_PLUS\_DEM & 17 / 2 & RMSE=598.2 & +0.185 & -16.065 & 0.9412 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Macrophyte Measured Carbon Content (\% Dry Mass) \& Carbonate Precipitation Bias}\par\smallskip
+    \begin{tabular}{p{4.3cm} r r r p{2.7cm} p{3.8cm}}
+        \toprule
+        \textbf{Species / Compartment / Flag} & \textbf{n} & \textbf{Mean TC\%} & \textbf{SD TC\%} & \textbf{Min--Max / Range} & \textbf{Provenance / Caveat} \\
+        \midrule
+        Calcifying SAV (Unacidified TC) & 81 & 22.37\% & 2.31\% & 19.3--36.1\% & phaseA\_master\_groundtruth.csv \\
+        Vascular SAV (Unacidified TC) & 15 & 34.62\% & 4.30\% & 24.9--45.4\% & phaseA\_master\_groundtruth.csv \\
+        Emergent Macrophyte (All Comp. TC) & 652 & 43.28\% & 2.05\% & 32.9--54.6\% & phaseA\_master\_groundtruth.csv \\
+          Typha: LIVE LEAVES & 125 & 42.39\% & 1.52\% & 39.3--52.4\% & phaseA\_master\_groundtruth.csv \\
+          Typha: DEAD LEAVES & 132 & 44.94\% & 1.42\% & 32.9--49.0\% & phaseA\_master\_groundtruth.csv \\
+          Typha: SHOOTBASE & 132 & 42.87\% & 1.34\% & 37.6--47.7\% & phaseA\_master\_groundtruth.csv \\
+          Typha: RHIZOMES & 131 & 41.40\% & 1.86\% & 36.0--46.7\% & phaseA\_master\_groundtruth.csv \\
+          Typha: ROOTS & 132 & 44.73\% & 1.43\% & 41.6--54.6\% & phaseA\_master\_groundtruth.csv \\
+        STA-2 C3 K5 Calcifier Marl Flag & 16/17 & 25.6\% (literature ref) & vs 14.1--16.1\% HCl-TOC & +10\% inorganic CaCO\ensuremath{_3} & NO\_\_CHARA\_TC\_VS\_TOC\_UNRESOLVED \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(c) GEDI L2A Orbit Overlap Across Post-Launch 2019-10 Field Plots (\ensuremath{\le}50 m Radius)}\par\smallskip
+    \begin{tabular}{p{3.0cm} p{2.0cm} c p{2.4cm} r r r c}
+        \toprule
+        \textbf{Unit ID} & \textbf{Site} & \textbf{Date} & \textbf{Status} & \textbf{rh98 (m)} & \textbf{rh75 (m)} & \textbf{rh50 (m)} & \textbf{Quality Flag} \\
+        \midrule
+        PF\_STA34\_C3A\_A16\_2019-10-16 & STA34\_C3A\_A16 & 2019-10-16 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A20\_2019-10-16 & STA34\_C3A\_A20 & 2019-10-16 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A23\_2019-10-16 & STA34\_C3A\_A23 & 2019-10-16 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A52\_2019-10-21 & STA34\_C3A\_A52 & 2019-10-21 & NO\_GEDI\_HIT & NA & NA & NA & NA \\
+        PF\_STA34\_C3A\_A56\_2019-10-21 & STA34\_C3A\_A56 & 2019-10-21 & HIT\_WITHIN\_50M & 2.970000 & 0.930000 & -0.070000 & 1 \\
+        PF\_STA34\_C3A\_A59\_2019-10-21 & STA34\_C3A\_A59 & 2019-10-21 & HIT\_WITHIN\_50M & 2.870000 & 0.890000 & -0.220000 & 1 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(d) Best Zero-Shot Cross-STA \& Cross-Cohort Transfer Per Scope/Target (Phase L3b-2b)}\par\smallskip
+    \begin{tabular}{p{3.6cm} p{2.3cm} p{3.3cm} c r r r}
+        \toprule
+        \textbf{Transfer Direction} & \textbf{Target} & \textbf{Best Model (Support)} & \textbf{n\_tr \ensuremath{\rightarrow} n\_ev} & \textbf{RMSE\_eval} & \textbf{R\ensuremath{^2}\_eval} & \textbf{Spearman \ensuremath{\rho}} \\
+        \midrule
+        MK2\_MK3\_TO\_CT\_FINAL\_S1 & T1\_LIVE\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 30 \ensuremath{\rightarrow} 8 & 178.99 & -0.130 & +0.286 \\
+        MK2\_MK3\_TO\_CT\_FINAL\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 30 \ensuremath{\rightarrow} 8 & 723.82 & -0.784 & -0.452 \\
+        MK2\_MK3\_TO\_CT\_FINAL\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 30 \ensuremath{\rightarrow} 8 & 0.22 & -1.258 & +0.000 \\
+        MK2\_TO\_MK3\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C20) & 15 \ensuremath{\rightarrow} 15 & 229.57 & -5.237 & -0.257 \\
+        MK2\_TO\_MK3\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C20) & 15 \ensuremath{\rightarrow} 15 & 659.99 & -0.333 & -0.175 \\
+        MK2\_TO\_MK3\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 15 & 0.14 & -0.097 & +0.146 \\
+        MK3\_TO\_MK2\_S1 & T1\_LIVE\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 15 & 265.35 & -1.794 & +0.214 \\
+        MK3\_TO\_MK2\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 15 \ensuremath{\rightarrow} 15 & 806.00 & -0.862 & -0.461 \\
+        MK3\_TO\_MK2\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 15 & 0.16 & -0.356 & +0.407 \\
+        MK3\_TO\_PF\_ALL3 & T1\_LIVE\_C & M\_PS\_TEX\_HURDLE (C10) & 15 \ensuremath{\rightarrow} 19 & 224.16 & -0.853 & -0.004 \\
+        MK3\_TO\_PF\_ALL3 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 19 & 340.47 & +0.028 & +0.507 \\
+        MK3\_TO\_PF\_ALL3 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 19 & 0.17 & -1.313 & -0.177 \\
+        MK3\_TO\_PF\_PS & T1\_LIVE\_C & M\_PS\_TEX\_HURDLE (C10) & 15 \ensuremath{\rightarrow} 23 & 212.01 & -0.948 & -0.068 \\
+        MK3\_TO\_PF\_PS & T2\_CANOPY\_LD\_C & M\_PS\_NIR\_WA (C10) & 15 \ensuremath{\rightarrow} 23 & 416.74 & -0.489 & +0.478 \\
+        MK3\_TO\_PF\_PS & T4\_LIVE\_FRAC & M\_PS\_NDVI (C10) & 15 \ensuremath{\rightarrow} 23 & 0.18 & -1.765 & -0.045 \\
+        MK3\_TO\_PF\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C20) & 15 \ensuremath{\rightarrow} 24 & 217.57 & -1.042 & -0.248 \\
+        MK3\_TO\_PF\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 15 \ensuremath{\rightarrow} 24 & 331.75 & +0.069 & +0.489 \\
+        MK3\_TO\_PF\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C20) & 15 \ensuremath{\rightarrow} 24 & 0.17 & -1.691 & +0.236 \\
+        MK3\_TO\_PF\_S2 & T1\_LIVE\_C & M\_S2\_UNMIX\_3EM (C10) & 15 \ensuremath{\rightarrow} 22 & 223.98 & -1.079 & +0.370 \\
+        MK3\_TO\_PF\_S2 & T2\_CANOPY\_LD\_C & M\_S2\_UNMIX\_3EM (C10) & 15 \ensuremath{\rightarrow} 22 & 385.46 & -0.051 & -0.459 \\
+        MK3\_TO\_PF\_S2 & T4\_LIVE\_FRAC & M\_S2\_SWIR\_NDSVI\_NDTI (C10) & 15 \ensuremath{\rightarrow} 22 & 0.19 & -2.232 & +0.176 \\
+        MK\_LAI\_TO\_CT\_LAI\_NOV\_S2 & LAI\_2200 & M\_S2\_VSWIR\_RIDGE (C10) & 37 \ensuremath{\rightarrow} 14 & 1.25 & -0.926 & -0.204 \\
+        PF\_MK2\_MK3\_TO\_CT\_FINAL\_S1 & T1\_LIVE\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 54 \ensuremath{\rightarrow} 8 & 183.74 & -0.191 & -0.619 \\
+        PF\_MK2\_MK3\_TO\_CT\_FINAL\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 54 \ensuremath{\rightarrow} 8 & 653.90 & -0.456 & -0.452 \\
+        PF\_MK2\_MK3\_TO\_CT\_FINAL\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 54 \ensuremath{\rightarrow} 8 & 0.19 & -0.715 & +0.143 \\
+        PF\_MK3\_TO\_CT\_FINAL\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C10) & 39 \ensuremath{\rightarrow} 8 & 193.75 & -0.324 & -0.619 \\
+        PF\_MK3\_TO\_CT\_FINAL\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_VH\_DB (C10) & 39 \ensuremath{\rightarrow} 8 & 546.17 & -0.016 & -0.452 \\
+        PF\_MK3\_TO\_CT\_FINAL\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C20) & 39 \ensuremath{\rightarrow} 8 & 0.18 & -0.460 & +0.095 \\
+        PF\_TO\_MK3\_ALL3 & T1\_LIVE\_C & M\_S1\_VH\_DB (C10) & 19 \ensuremath{\rightarrow} 15 & 174.80 & -2.616 & -0.268 \\
+        PF\_TO\_MK3\_ALL3 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 19 \ensuremath{\rightarrow} 15 & 571.89 & -0.001 & +0.007 \\
+        PF\_TO\_MK3\_ALL3 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C10) & 19 \ensuremath{\rightarrow} 15 & 0.16 & -0.426 & -0.157 \\
+        PF\_TO\_MK3\_PS & T1\_LIVE\_C & M\_PS\_TEX\_HURDLE (C10) & 23 \ensuremath{\rightarrow} 15 & 177.93 & -2.747 & -0.211 \\
+        PF\_TO\_MK3\_PS & T2\_CANOPY\_LD\_C & M\_PS\_TEX\_HURDLE (C10) & 23 \ensuremath{\rightarrow} 15 & 633.51 & -0.228 & -0.493 \\
+        PF\_TO\_MK3\_PS & T4\_LIVE\_FRAC & M\_PS\_TEX\_HURDLE (C10) & 23 \ensuremath{\rightarrow} 15 & 0.17 & -0.596 & -0.436 \\
+        PF\_TO\_MK3\_S1 & T1\_LIVE\_C & M\_S1\_VH\_DB (C20) & 24 \ensuremath{\rightarrow} 15 & 165.82 & -2.254 & -0.257 \\
+        PF\_TO\_MK3\_S1 & T2\_CANOPY\_LD\_C & M\_S1\_DUALPOL\_RIDGE (C10) & 24 \ensuremath{\rightarrow} 15 & 571.16 & +0.002 & +0.021 \\
+        PF\_TO\_MK3\_S1 & T4\_LIVE\_FRAC & M\_S1\_DUALPOL\_RIDGE (C20) & 24 \ensuremath{\rightarrow} 15 & 0.17 & -0.577 & +0.286 \\
+        PF\_TO\_MK3\_S2 & T1\_LIVE\_C & M\_S2\_UNMIX\_3EM (C20) & 22 \ensuremath{\rightarrow} 15 & 193.04 & -3.410 & -0.050 \\
+        PF\_TO\_MK3\_S2 & T2\_CANOPY\_LD\_C & M\_S2\_RE\_PSRI (C10) & 22 \ensuremath{\rightarrow} 15 & 601.37 & -0.106 & -0.557 \\
+        PF\_TO\_MK3\_S2 & T4\_LIVE\_FRAC & M\_S2\_RE\_PSRI (C20) & 22 \ensuremath{\rightarrow} 15 & 0.16 & -0.415 & +0.582 \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item Panels (a--c) establish why SAV modeling and spaceborne GEDI waveform canopy height cannot support operational STA carbon mapping without bathymetric depth decoupling, HCl-TOC chemistry, and Tier B airborne LiDAR.
+        \item Panel (d) confirms zero-shot transfer across cells/STAs never exceeds R\ensuremath{^2}\_eval = +0.0694 (MK3 \ensuremath{\rightarrow} PFLUX S1 Canopy C), empirically justifying Tier 3 Phase L4 gating.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}

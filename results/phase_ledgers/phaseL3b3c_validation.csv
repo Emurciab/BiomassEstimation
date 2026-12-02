@@ -1,0 +1,11 @@
+section,check,expected,observed,result,detail
+offline,zero_forbidden_imports_network_and_bytecode_off,"ast_bad=[], sys_bad=[], dont_write_bytecode=True","ast_bad=[], sys_bad=[], dont_write_bytecode=True",PASS,
+inputs,all_10_inputs_sha256_unchanged,10/10,10/10,PASS,
+dbhydro_coverage,sta34_sta2_exact_and_180d_navd88_coverage,"DBHYDRO_NAVD88_ONEP=142/142, total_covered=177/178, min_180d=181","DBHYDRO=142/142, total=177/178, min_180d=181, min_trail=279",PASS,
+dbhydro_datum,navd88_minus_ngvd29_offset_within_bounds,"[-1.47, -1.42] ft across G377B/D_T & G378C/E_H","G377B_T=-1.4410, G377D_T=-1.4410, G378C_H=-1.4500, G378E_H=-1.4510",PASS,
+math_integrity,closed_form_ridge_kkt,<= 1.0e-08,2.638e-11,PASS,
+math_integrity,t4_live_frac_strictly_in_0_1,0 < pred < 1,"[0.0147, 0.8072]",PASS,
+math_integrity,sat_awd_hat_oof_zero_leakage,">=1 checks, 0 breaches","checks=2727, breaches=0",PASS,
+inference,exact_2g_and_mc20k_seed20261123_dispatch,bad_pm=False,bad_pm=False,PASS,
+schema,zero_bad_tokens_across_all_tables,0,0,PASS,
+preservation,preexisting_1141_files_unchanged_and_pycache_12,"1141/1141 unchanged, mod=0, del=0, bad_add=0, pycache=12","1141/1141 unchanged, mod=0, del=0, bad_add=0, pycache=12",PASS,

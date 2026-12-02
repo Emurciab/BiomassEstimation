@@ -1,0 +1,45 @@
+\begin{table*}[htbp]
+    \centering
+    \caption{Inventory, temporal coverage, datum verification (NAVD88 vs. NGVD29), and parallel culvert consistency across the 13 SFWMD DBHYDRO ONEP stage gauges.}
+    \label{tab:m5_s1_dbhydro}
+    \begin{threeparttable}
+    \scriptsize
+    \par\noindent\textbf{(a) Approved ('A') ONEP NAVD88 Daily Stage Series Parsed from sfwmd-data-202611231758.csv}\par\smallskip
+    \begin{tabular}{l l p{2.3cm} p{2.2cm} r p{2.8cm} c r r}
+        \toprule
+        \textbf{Station} & \textbf{TS ID} & \textbf{STA \& Cell} & \textbf{Hydraulic Role} & \textbf{Valid Days} & \textbf{Date Span} & \textbf{Stage Range (ft)} & \textbf{NAVD88-NGVD29} & \textbf{Barrel Spread} \\
+        \midrule
+        G329B\_T & 41659 & STA-2 Cell 1 & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 10.56--14.38 & NA (No legacy file) & Single gauge \\
+        G330A\_H & 42457 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.84 & NA (No legacy file) & 0.73 cm \\
+        G330B\_H & 41646 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.84 & NA (No legacy file) & 0.73 cm \\
+        G330C\_H & 41648 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.79 & NA (No legacy file) & 0.73 cm \\
+        G330D\_H & 41650 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.60--12.77 & NA (No legacy file) & 0.73 cm \\
+        G330E\_H & 41652 & STA-2 Cell 1 & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 10.57--12.77 & NA (No legacy file) & 0.73 cm \\
+        G377B\_T & 41976 & STA-3/4 Cell 2A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 7.43--13.02 & -1.441 ft & 0.70 cm \\
+        G377D\_T & 41978 & STA-3/4 Cell 2A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 7.43--13.03 & -1.441 ft & 0.70 cm \\
+        G378C\_H & 67456 & STA-3/4 Cell 2A & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 8.32--12.32 & -1.450 ft & 0.70 cm \\
+        G378E\_H & 67462 & STA-3/4 Cell 2A & Outflow Headwater & 2153 & 2015-01-01 to 2020-11-22 & 8.36--12.34 & -1.451 ft & 0.70 cm \\
+        G380B\_T & 41981 & STA-3/4 Cell 3A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 9.75--12.70 & NA (No legacy file) & 1.16 cm \\
+        G380E\_T & 41983 & STA-3/4 Cell 3A & Inflow Tailwater & 2153 & 2015-01-01 to 2020-11-22 & 9.82--12.79 & NA (No legacy file) & 1.16 cm \\
+        G384C\_H & 67468 & STA-3/4 Cell 3A & Outflow Headwater & 2100 & 2015-01-01 to 2020-11-22 & 9.38--12.22 & NA (No legacy file) & Single gauge \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5em}
+    \par\noindent\textbf{(b) Cell-Level Hydraulic Head Drop \& Stage--DEM Summary}\par\smallskip
+    \begin{tabular}{p{2.9cm} p{2.3cm} p{2.6cm} r p{2.5cm} p{2.5cm} p{2.5cm}}
+        \toprule
+        \textbf{Audit Section} & \textbf{Scope ID} & \textbf{Station / Cohort} & \textbf{Units (n)} & \textbf{Metric 1} & \textbf{Metric 2} & \textbf{Metric 3} \\
+        \midrule
+        CELL\_HYDROLOGY\_SUMMARY & STA2\_C1 & STA2\_C1 & 9 & med\_H\_navd88\_ft=12.56 & med\_head\_drop\_ft=1.08 & med\_est\_depth\_dem\_cm=21.05 \\
+        CELL\_HYDROLOGY\_SUMMARY & STA34\_2A & STA34\_2A & 115 & med\_H\_navd88\_ft=10.21 & med\_head\_drop\_ft=0.77 & med\_est\_depth\_dem\_cm=-11.87 \\
+        CELL\_HYDROLOGY\_SUMMARY & STA34\_C3A & STA34\_C3A & 18 & med\_H\_navd88\_ft=10.62 & med\_head\_drop\_ft=1.23 & med\_est\_depth\_dem\_cm=-16.14 \\
+        SAV\_STA2\_C1\_CHECK & SAV\_STA2\_C1\_2015 & G329B\_T\_to\_G330\_H & 12 & med\_field\_water\_depth\_cm=63.50 & med\_est\_depth\_dem\_cm=96.14 & med\_dem\_1m\_m=2.85 \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item All 13 ONEP series carry APPROVAL\_STATUS='A', PARAMETER='STG', FREQUENCY='DA', STATISTIC='MEAN', UNITS='ft NAVD88'.
+        \item NAVD88 minus NGVD29 offset (-1.441 to -1.451 ft at STA-3/4) confirms zero double-datum shift between legacy Cell 2A CSVs and DBHYDRO Insights export.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table*}

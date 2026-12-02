@@ -1,0 +1,65 @@
+scope,metric,value,unit_of_count,source_table,note
+funnel_status,EVALUATED,495,rows,phaseL2_r3_unit_attrition_funnel.csv,105 units x 6 branches = 630
+funnel_status,NO_FIXED_K2_POINT_PASS,9,rows,phaseL2_r3_unit_attrition_funnel.csv,105 units x 6 branches = 630
+funnel_status,NOT_APPLICABLE_K2_NO_3FRAME_SEQ,126,rows,phaseL2_r3_unit_attrition_funnel.csv,105 units x 6 branches = 630
+funnel_status,NOT_APPLICABLE_PF_NO_READY_3FRAME_SEQ,0,rows,phaseL2_r3_unit_attrition_funnel.csv,105 units x 6 branches = 630
+group_feasibility_flag,FEASIBLE_GE_6_SPATIAL_CLUSTERS,40,rows,phaseL2_r3_paired_cohorts_and_groups.csv,8 x 2 x 3 x 3 = 144
+group_feasibility_flag,BORDERLINE_4_TO_5,32,rows,phaseL2_r3_paired_cohorts_and_groups.csv,8 x 2 x 3 x 3 = 144
+group_feasibility_flag,UNDERPOWERED_LT_4_ZERO_ELIGIBLE,72,rows,phaseL2_r3_paired_cohorts_and_groups.csv,8 x 2 x 3 x 3 = 144
+coverage_rule,PRIMARY_100PCT_S0,48,rows,phaseL2_r3_paired_cohorts_and_groups.csv,
+coverage_rule,PRIMARY_100PCT_ALL9SHIFTS,48,rows,phaseL2_r3_paired_cohorts_and_groups.csv,
+coverage_rule,DIAG_90PCT_S0,48,rows,phaseL2_r3_paired_cohorts_and_groups.csv,
+lag_stratum,ALL_LAGS,48,rows,phaseL2_r3_paired_cohorts_and_groups.csv,
+lag_stratum,PRE_OR_SAMEDAY_ONLY,48,rows,phaseL2_r3_paired_cohorts_and_groups.csv,
+lag_stratum,POST_HARVEST_ONLY,48,rows,phaseL2_r3_paired_cohorts_and_groups.csv,
+index_status,COMPUTED,8769,rows,phaseL2_r3_support_features.csv,complete enum with explicit 0 rows
+index_status,UNRESOLVED_DENOM,0,rows,phaseL2_r3_support_features.csv,complete enum with explicit 0 rows
+index_status,WITHHELD_INCOMPLETE_SUPPORT,3084,rows,phaseL2_r3_support_features.csv,complete enum with explicit 0 rows
+index_status,NOT_APPLICABLE_RGB_ONLY,1512,rows,phaseL2_r3_support_features.csv,complete enum with explicit 0 rows
+primary_100pct_pass,True,10281,rows,phaseL2_r3_support_features.csv,
+diag_90pct_pass,True,10486,rows,phaseL2_r3_support_features.csv,
+primary_100pct_pass,False,3084,rows,phaseL2_r3_support_features.csv,
+diag_90pct_pass,False,2879,rows,phaseL2_r3_support_features.csv,
+cell_quality_category,PASS,12171,rows,phaseL2_r3_unshifted_cell_weights.csv,S0 cells only
+cell_quality_category,INVALID_DATA,20,rows,phaseL2_r3_unshifted_cell_weights.csv,S0 cells only
+cell_quality_category,REJECTED_QUALITY,1161,rows,phaseL2_r3_unshifted_cell_weights.csv,S0 cells only
+cell_quality_category,UNRESOLVED_QUALITY,0,rows,phaseL2_r3_unshifted_cell_weights.csv,S0 cells only
+selection_role,DIAGNOSTIC_CANDIDATE_NOT_SELECTED,0,rows,phaseL2_r3_support_features.csv,
+selection_role,DIAGNOSTIC_PHASED_REJECTED_S2,2214,rows,phaseL2_r3_support_features.csv,
+selection_role,FIXED_K2_POINT_PASS,891,rows,phaseL2_r3_support_features.csv,
+selection_role,NOT_APPLICABLE_K2_NO_3FRAME_SEQ,0,rows,phaseL2_r3_support_features.csv,
+selection_role,NOT_APPLICABLE_NO_FROZEN_K2_3FRAME_SEQ,0,rows,phaseL2_r3_support_features.csv,
+selection_role,NOT_APPLICABLE_NO_READY_3FRAME_SEQ,0,rows,phaseL2_r3_support_features.csv,
+selection_role,SAVED_H3D_SEQUENCE,5103,rows,phaseL2_r3_support_features.csv,
+selection_role,SAVED_PHASED_QUALIFYING_S2,54,rows,phaseL2_r3_support_features.csv,
+selection_role,SAVED_SELECTION,5103,rows,phaseL2_r3_support_features.csv,
+product_branch,PS_3m,2592,rows,phaseL2_r3_support_features.csv,
+product_branch,S2_10m,2835,rows,phaseL2_r3_support_features.csv,
+product_branch,S2_20m_COARSEST,2835,rows,phaseL2_r3_support_features.csv,
+product_branch,S2_3frame_B8A,1701,rows,phaseL2_r3_support_features.csv,
+product_branch,SR_3m_RGB,1701,rows,phaseL2_r3_support_features.csv,
+product_branch,SR_6m_COARSEST,1701,rows,phaseL2_r3_support_features.csv,
+K2_PS_S2_PAIRED_ALL42,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,1,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 42; C10 spatial clusters 1; sites 1; quadrats 1; scenes 1; pixels 1; perm pmin 1.000000e+00; UNDERPOWERED_LT_4_ZERO_ELIGIBLE
+K2_PS_SAV_DESCRIPTIVE17,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,17,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 17; C10 spatial clusters 4; sites 2; quadrats 16; scenes 0; pixels 11; perm pmin 5.000000e-01; BORDERLINE_4_TO_5
+K2_PS_TYPHA_ALL16,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,16,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 16; C10 spatial clusters 4; sites 3; quadrats 16; scenes 0; pixels 11; perm pmin 2.500000e-01; BORDERLINE_4_TO_5
+K2_PS_TYPHA_MONOSPECIFIC12,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,12,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 12; C10 spatial clusters 3; sites 3; quadrats 12; scenes 0; pixels 8; perm pmin 2.500000e-01; UNDERPOWERED_LT_4_ZERO_ELIGIBLE
+PF_4WAY_COARSEST_ALL63,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,37,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 63; C10 spatial clusters 8; sites 7; quadrats 24; scenes 6; pixels 13; perm pmin 1.562500e-02; FEASIBLE_GE_6_SPATIAL_CLUSTERS
+PF_4WAY_COARSEST_TYPHA,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,36,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 60; C10 spatial clusters 8; sites 7; quadrats 23; scenes 6; pixels 13; perm pmin 1.562500e-02; FEASIBLE_GE_6_SPATIAL_CLUSTERS
+PF_RGB_3WAY_TYPHA,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,51,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 60; C10 spatial clusters 9; sites 8; quadrats 32; scenes 6; pixels 18; perm pmin 7.812500e-03; FEASIBLE_GE_6_SPATIAL_CLUSTERS
+PF_SINGLE_DATE_PS_S2_TYPHA,eligible_units_C10_PRIMARY_100PCT_S0_ALL_LAGS,56,units,phaseL2_r3_paired_cohorts_and_groups.csv,candidates 60; C10 spatial clusters 9; sites 8; quadrats 33; scenes 6; pixels 18; perm pmin 7.812500e-03; FEASIBLE_GE_6_SPATIAL_CLUSTERS
+ALL,support_feature_rows,13365,rows,phaseL2_r3_support_features.csv,495 branch evaluations x 3 supports x 9 shifts
+ALL,unshifted_cell_rows,13352,rows,phaseL2_r3_unshifted_cell_weights.csv,1485 unshifted evaluations (S0)
+ALL,sr_tile_quality_rows,102,rows,phaseL2_r3_sr_tile_quality.csv,"34 (pixel, target) sequences x 3 frames"
+ALL,attrition_funnel_rows,630,rows,phaseL2_r3_unit_attrition_funnel.csv,105 x 6
+ALL,paired_cohort_rows,144,rows,phaseL2_r3_paired_cohorts_and_groups.csv,8 x 2 x 3 x 3
+ALL,shift_diagnostic_rows,180,rows,phaseL2_r3_shift_and_support_diagnostics.csv,3 scopes x 6 branches x 2 supports x 5 features
+ALL,archive_npz_files,5,files,phaseL2_r3_asset_grid_manifest.csv,5 consolidated archives
+ALL,unique_patch_windows,500,windows,phaseL2_r3_asset_grid_manifest.csv,deduplicated computePixels requests
+ALL,gee_computepixels_calls,500,calls,phaseL2_r3_run_metadata.csv,"bounded read-only, <= 553"
+ALL,ps_projection_calls,14,calls,phaseL2_r3_run_metadata.csv,"one getInfo per unique PS asset, <= 14"
+ALL,roster_units,105,units,phaseL0_units.csv,42 K2 + 63 PHASE_F = 105
+ALL,frozen_sr_files_sha256_verified,68,files,phaseL2_r3_output_manifest.csv,34 lr + 34 out pairs; no SR forward pass
+ALL,max_area_diff_shapely_vs_indep_m2,0.000025443,m2,phaseL2_r3_unshifted_cell_weights.csv,"worst at ('K2_U07', 'S2_20m_COARSEST', 'C10', 'S_S3', 2244, 4103)"
+ALL,max_abs_intended_weight_frac_minus_exact_fraction,0.000000039,fraction,phaseL2_r3_unshifted_cell_weights.csv,invariant <= 1e-6
+ALL,max_shapely_minus_exact_area_minus_chord_deficit,0.000000000,m2,phaseL2_r3_unshifted_cell_weights.csv,invariant <= 0
+ALL,outcome_column_reads,0,columns,phaseL2_r3_run_metadata.csv,dry_g_m2 / carbon_gC_m2 / dry_available / carbon_available never requested

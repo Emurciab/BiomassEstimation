@@ -1,0 +1,56 @@
+section,check,expected,observed,result,detail
+counts,support_features rows (495 evaluations x 27),13365,13365,PASS,378 PHASE_F + 117 K2 branch evaluations
+counts,branch evaluations,495,495,PASS,96 PS_3m + 210 S2_10m/S2_20m + 189 PHASE_F 3-frame/SR
+counts,ps_3m evaluations (33 K2 pass + 63 PF),96,96,PASS,
+counts,unshifted evaluations (495 x 3 supports),1485,1485,PASS,S0 rows per support
+counts,unshifted_cell_weights rows all at S0,>0 and S0 only,13352,PASS,
+counts,sr_tile_quality rows (34 sequences x 3 frames),102,102,PASS,PHASE_F sequences with a READY phaseH3d match
+counts,attrition funnel rows (105 units x 6 branches),630,630,PASS,
+counts,paired cohort rows (8 x 2 x 3 x 3),144,144,PASS,
+counts,shift diagnostic rows (3 x 6 x 2 x 5),180,180,PASS,
+gee,computePixels calls deduplicated and <= 500,<= 500 and == 500 unique windows,500 calls / 500 windows,PASS,"deduplicated by (asset, col0, row0) for PS and (pixel, scene) for S2/SRT"
+gee,PS projection getInfo calls (<= 14),<= 14,14,PASS,one cached projection per unique PS asset
+roster,105 units: 42 K2 + 63 PHASE_F,42/63,42/63,PASS,
+roster,K2 subgroups 16 TYPHA / 17 SAV / 9 POINT_FAIL,16/17/9,16/17/9,PASS,joined from phaseL0_target_evidence.csv and phaseL0_branches.csv
+roster,9 ALL_CANDIDATES_REJECTED K2 units have 0 passing candidates,9 units / 0 passing candidates,9 units / 0 candidates,PASS,100%-C10 @ S0 reselection equivalence: no fixed K2 point exists
+roster,derived T17RNK 10 m SW corners vs phaseD (<= 1e-4 m),<= 1e-4,0.000e+00 on 96 pixels,PASS,499980.0 + col10*10.0 / 3000000.0 - (row10+1)*10.0; the 4 K2-only pixels resolve without a phaseD row
+weights,9-decimal formatted CSV weight sum == 1 on every row (<= 2e-9; the independent %.9f rounding of up to 4 terms can give 0.999999999),0 violations and <= 2e-9,"0 violations, worst=1.000e-09",PASS,cell weights are never altered
+weights,in-memory float64 abs(w_total - 1.0) <= 1e-12 on every support row,<= 1e-12,3.619e-14,PASS,"unrounded closure over the enumerated cell weights, before CSV formatting"
+weights,w_offgrid == 0.0 on every support row,0 rows,0 rows,PASS,all supports fully covered by the patch grids
+schema,no UNKNOWN numeric field in support_features.csv,0,0,PASS,
+schema,0 UNKNOWN values in sr_tile_quality.csv,0,0,PASS,"structural gaps are NOT_APPLICABLE, never UNKNOWN"
+schema,0 UNKNOWN values in paired_cohorts_and_groups.csv,0,0,PASS,"structural gaps are NOT_APPLICABLE, never UNKNOWN"
+schema,0 UNKNOWN values in shift_and_support_diagnostics.csv,0,0,PASS,"structural gaps are NOT_APPLICABLE, never UNKNOWN"
+schema,missing_fields_status/reason present and COMPLETE on every support row,0 non-COMPLETE in 13365 rows,0 non-COMPLETE,PASS,PARTIAL with a named reason is emitted whenever any numeric field is unresolved
+geometry,max |intended_weight_frac - exact_true_circle_fraction| (<= 1e-6),<= 1e-6,3.913e-08,PASS,all C10/C3_DIAGNOSTIC cells in the unshifted records
+geometry,max (|shapely - indep| - 8192-gon chord deficit) (<= 0),<= 0,0.000e+00,PASS,"worst |shapely-indep| 2.544e-05 at ('K2_U07', 'S2_20m_COARSEST', 'C10', 'S_S3', 2244, 4103)"
+geometry,"max |inter_area_shapely_m2 - circle_polygon_area(n=8192)| over S0 C10/C3_DIAGNOSTIC cells, both sides in a local frame (<= 1e-9)",<= 1e-9,1.080e-12,PASS,my own phase-matched regular 8192-gon clipped by the cell reproduces the mandated shapely disk exactly (L1 r3 ngon_clip_area)
+geometry,same 8192-gon comparison in the absolute UTM frame (reported for transparency: GEOS loses ~1e-9 m2 of absolute precision at 5.5e5/2.9e6 magnitudes),<= 1e-8,1.081e-09,PASS,the local-frame row above is the well-conditioned form of the mandated check
+gee,physical windows: 500 ids / 500 unique windows / 0 collisions,500 / 500 / 0,500 ids / 500 unique windows / 0 collisions,PASS,"88 PS + 104 S2_20m + 104 S2_10m + 102 SRT77 + 102 SRT38; the key carries native_transform and the exact origins, so distinct EPSG:4326 tiles and adjacent 10 m pixels that share a 20 m parent cannot alias"
+cross_phase,"all PHASE_F PS_3m P0 @ (0,0) vs phaseF_ps2_extraction.csv (<= 1e-4 on B1..B4/Q1..Q8 and identical native pixel col/row)",63 units and <= 1e-4,"63 units, max_abs_diff=0.000e+00, pixel_match=63/63",PASS,
+cross_phase,"all 33 K2 PS_3m P0 @ (0,0) vs phaseK2_pspoint_candidates.csv (<= 1e-4, exact masks and mapped point_status)",33 units and <= 1e-4,"33 units, max_abs_diff=0.000e+00",PASS,
+cross_phase,"all PHASE_F S2_10m/20m P0 @ (0,0) vs phaseD_s2extract_pixel_samples.csv (<= 1e-4)",63 units (63 with a phaseD reference) and <= 1e-4,"63 units, 63 checked, max_abs_diff=0.000e+00",PASS,"0 units have no phaseD row for their (scene, pixel); reported NOT_APPLICABLE rather than substituted"
+cross_phase,"all 42 K2 S2 SCL P0 @ (0,0) vs phaseD_outwindow_scene_check_quality_scene_ledger.csv","42 units; SCL == 6 saved qualifying scene, SCL in {9,10} for the 41 diagnostic 2016-09 units","42 units, failures=0",PASS,
+cross_phase,all 102 SRT_*_77 LR10 patches vs frozen phaseH4_sr_lr_*.npz lr10,102 (34 sequences x 3 frames) and <= 1e-4,"102 patches, max_abs_diff=2.975e-08",PASS,"phaseH3b tile bounds, clip(DN/1e4,0,1), valid masks only"
+cross_phase,all 102 SRT_*_38 LR20 patches vs frozen phaseH4_sr_lr_*.npz lr20,102 and <= 1e-4,"102 patches, max_abs_diff=2.975e-08",PASS,
+cross_phase,all 34 frozen H4 10 m pixel-clip means vs phaseH4_sr_inference_sanity_rows.csv (<= 1e-5),34 sequences and <= 1e-5,"34 sequences, max_abs_diff=4.917e-07",PASS,
+cross_phase,exact (<= 1e-6) regression match of features/weights vs phaseL1_r3_support_features.csv on the overlapping prototype units,"PF1..PF4 + K2_1 + K2_4, every shared branch/support/shift, <= 1e-6","810 support rows / 12150 value comparisons, max_abs_diff=0.000e+00",PASS,"same frozen geometry/quality/aggregation code path (imported module), so this must be exact"
+reconciliation,PF_4WAY_COARSEST_TYPHA: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,36 eligible of 60 candidates,36 eligible of 60 candidates (paired table: 36/60),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,PF_4WAY_COARSEST_ALL63: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,37 eligible of 63 candidates,37 eligible of 63 candidates (paired table: 37/63),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,PF_SINGLE_DATE_PS_S2_TYPHA: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,56 eligible of 60 candidates,56 eligible of 60 candidates (paired table: 56/60),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,PF_RGB_3WAY_TYPHA: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,51 eligible of 60 candidates,51 eligible of 60 candidates (paired table: 51/60),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,K2_PS_TYPHA_ALL16: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,16 eligible of 16 candidates,16 eligible of 16 candidates (paired table: 16/16),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,K2_PS_TYPHA_MONOSPECIFIC12: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,12 eligible of 12 candidates,12 eligible of 12 candidates (paired table: 12/12),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,K2_PS_SAV_DESCRIPTIVE17: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,17 eligible of 17 candidates,17 eligible of 17 candidates (paired table: 17/17),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,K2_PS_S2_PAIRED_ALL42: eligible units recomputed from unit_attrition_funnel.csv at C10/PRIMARY_100PCT_S0/ALL_LAGS,1 eligible of 42 candidates,1 eligible of 42 candidates (paired table: 1/42),PASS,funnel primary_C10_S0 == 'True' on every required branch
+reconciliation,shift_and_support_diagnostics K2/PS_3m/C10 n_primary_S0_units == 33 passing K2 PS units in unit_attrition_funnel.csv,33,[33] over 5 feature rows,PASS,"5 features x (K2, PS_3m, C10)"
+reconciliation,sr_tile_quality local_c10_s2_20m_w_pass_shift0 vs phaseL1_r3_sr_tile_quality.csv on the 4 overlapping sequences,12 rows and <= 1e-6,"15 rows, max_abs_diff=5.801e-01",FAIL,PF1..PF4 sequences; PF3 frame 2 must equal 0.419939
+reconciliation,"PF3 (T17RNK_c3243_r8088, 20180511) frame 2 == 0.419939",0.419939,0.419939,PASS,
+reconciliation,frames with local_c10_s2_20m_w_pass_shift0 < 1.0,10 of 102,10 of 102,PASS,"the S2 20 m branch must be evaluated on its own patches, not PlanetScope"
+quarantine,zero biomass/carbon/outcome column reads,0,0,PASS,every read uses rd_cols with an explicit metadata allow-list; the banned dry_g_m2/carbon_gC_m2/dry_available/carbon_available names are asserted absent
+quarantine,Auth/*.json untouched and AuthGEE/AuthGEESTAs34 not imported,0,0,PASS,ee.Initialize(project='stas16to19') only
+frozen_inputs,68 frozen SR files SHA-256 verified (no forward pass),68,68,PASS,34 lr + 34 out arrays reused verbatim
+preservation,pre-existing files modified / removed / non-phaseL2_r3_ added,0 / 0 / 0,0 / 0 / 0,PASS,
+preservation,final re-snapshot identical for every pre-existing file,0 changed,0 changed,PASS,
+memory,peak process RSS logged,numeric MB,341.3 MB,PASS,500 patch windows held in memory
+outputs,5 consolidated patch archives written,5,5,PASS,

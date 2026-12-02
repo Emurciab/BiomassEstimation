@@ -1,0 +1,37 @@
+scope,metric,value,unit_of_count,source_table,note
+cell_quality_category,PASS,6577,rows,phaseL1_r3_cell_weights.csv,
+cell_quality_category,INVALID_DATA,525,rows,phaseL1_r3_cell_weights.csv,
+cell_quality_category,REJECTED_QUALITY,2204,rows,phaseL1_r3_cell_weights.csv,
+cell_quality_category,UNRESOLVED_QUALITY,0,rows,phaseL1_r3_cell_weights.csv,
+primary_100pct_pass,True,656,rows,phaseL1_r3_support_features.csv,
+primary_100pct_pass,False,343,rows,phaseL1_r3_support_features.csv,
+diag_90pct_pass,True,671,rows,phaseL1_r3_support_features.csv,
+diag_90pct_pass,False,328,rows,phaseL1_r3_support_features.csv,
+index_status,COMPUTED,575,rows,phaseL1_r3_support_features.csv,
+index_status,UNRESOLVED_DENOM,0,rows,phaseL1_r3_support_features.csv,
+index_status,WITHHELD_INCOMPLETE_SUPPORT,343,rows,phaseL1_r3_support_features.csv,
+index_status,NOT_APPLICABLE_RGB_ONLY,81,rows,phaseL1_r3_support_features.csv,
+lag_stratum,PRE_OR_SAMEDAY_LAG_LE_0,216,rows,phaseL1_r3_support_features.csv,
+lag_stratum,POST_HARVEST_LAG_GT_0,783,rows,phaseL1_r3_support_features.csv,
+selection_role,SAVED_SELECTION,324,rows,phaseL1_r3_support_features.csv,
+selection_role,SAVED_H3D_SEQUENCE,324,rows,phaseL1_r3_support_features.csv,
+selection_role,FIXED_K2_POINT_PASS,54,rows,phaseL1_r3_support_features.csv,
+selection_role,DIAGNOSTIC_CANDIDATE_NOT_SELECTED,81,rows,phaseL1_r3_support_features.csv,
+selection_role,DIAGNOSTIC_PHASED_REJECTED_S2,162,rows,phaseL1_r3_support_features.csv,
+selection_role,SAVED_PHASED_QUALIFYING_S2,54,rows,phaseL1_r3_support_features.csv,
+selection_role,NOT_APPLICABLE_NO_FROZEN_K2_3FRAME_SEQ,0,rows,phaseL1_r3_support_features.csv,"K2_1..K2_4 have no frozen 3-frame SR sequence, so S2_3frame_B8A, SR_3m_RGB and SR_6m_COARSEST are deliberately not evaluated for them (4 units x 3 branches = 12 unit-branch combinations absent)"
+ALL,support_feature_rows,999,rows,phaseL1_r3_support_features.csv,37 branch evaluations x 3 supports x 9 shifts
+ALL,cell_weight_rows,9306,rows,phaseL1_r3_cell_weights.csv,contributing cells with inter_area > 1e-9
+ALL,sr_tile_quality_rows,12,rows,phaseL1_r3_sr_tile_quality.csv,4 PF units x 3 SR frames
+ALL,patch_npz_files,67,files,phaseL1_r3_asset_grid_manifest.csv,"one cached grid per (unit, asset, window)"
+ALL,gee_computepixels_calls,67,calls,phaseL1_r3_run_metadata.csv,bounded read-only computePixels requests
+ALL,synthetic_checks_pass,11,checks,phaseL1_r3_synthetic_checks.csv,SYN-01..SYN-10 plus SYN-03b
+ALL,synthetic_checks_fail,0,checks,phaseL1_r3_synthetic_checks.csv,must be 0
+ALL,cross_phase_checks_pass,21,checks,phaseL1_r3_validation.csv,"P0 @ (0,0) cross-phase checks"
+ALL,cross_phase_checks_fail,0,checks,phaseL1_r3_validation.csv,must be 0
+ALL,max_abs_area_diff_shapely_vs_indep_m2,0.000019608,m2,phaseL1_r3_cell_weights.csv,"worst cell-level agreement between the shapely intersection and the exact analytic/sub-cell method; worst at ('PF3', 'S2_20m_COARSEST', 'C10', 'S_N10', 1621, 4043, 273.17567088274853, 273.17569049115826)"
+ALL,bloat_ratio_C10_min,1.289155,ratio,phaseL1_r3_support_features.csv,min over C10 supports
+ALL,bloat_ratio_C10_max,5.092958,ratio,phaseL1_r3_support_features.csv,max over C10 supports
+ALL,bloat_ratio_C3_DIAGNOSTIC_min,2.044487,ratio,phaseL1_r3_support_features.csv,min over C3_DIAGNOSTIC supports
+ALL,bloat_ratio_C3_DIAGNOSTIC_max,56.588424,ratio,phaseL1_r3_support_features.csv,max over C3_DIAGNOSTIC supports
+ALL,outcome_column_reads,0,columns,phaseL1_r3_run_metadata.csv,dry_g_m2 / carbon_gC_m2 and every other outcome column were never requested or referenced

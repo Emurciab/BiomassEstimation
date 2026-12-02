@@ -1,0 +1,44 @@
+section,check,expected,observed,result,detail
+inputs,every named read-only input is present,0 missing,84/84 present,PASS,all inputs read
+inputs,input manifest covers all 46 chunk pickles,46 chunk rows,46 chunk rows,PASS,
+inputs,"no Auth/*.json credential is ever listed, hashed or opened",0 credential paths,0,PASS,credential quarantine held by construction
+chunks,100% of the 46 chunk files were read (no subsampling),46 chunks,46 chunks,PASS,
+chunks,per-dataset chunk sample totals equal metadata counts,0 mismatches,0 mismatches,PASS,
+chunks,total samples equal the declared corpus size,6839,6839,PASS,
+inventory,phaseL0b_sr_sample_inventory.csv row count,6839,6839,PASS,
+inventory,sample_id is dense 0..6838 in file order,0..6838,dense,PASS,
+split,split_role == TRAIN_FIT,5346,5346,PASS,
+split,split_role == VAL_CHECKPOINT_SELECT,100,100,PASS,
+split,split_role == TRAIN_EXCLUDED_BAD,26,26,PASS,
+split,split_role == TEST_EVAL,1360,1360,PASS,
+split,split_role == TEST_EXCLUDED_NAN,7,7,PASS,
+split,TRAIN/TEST pool sizes,"TRAIN=5472,TEST=1367","TRAIN=5472,TEST=1367",PASS,"random.Random(42).shuffle over 6,839 ids, first 1,367 ids -> TEST"
+split,clean train pool and checkpoint val subset sizes,"clean=5446,val=100","clean=5446,val=100",PASS,"torch random_split(range(5446), [5346, 100], generator seed 42)"
+mmap,mmap_train_clean equals mmap_train outside bad_indices,5446 rows identical,bad_indices=26;mmap_train_rows=5472;mmap_train_clean_rows=5446;rows_compared=5446;mismatched_blocks=0,PASS,"np.load('data/sr_training/all_stas_combined/mmap_train/lr_20m.npy', mmap_mode='r') vs np.load('data/sr_training/all_stas_combined/mmap_train_clean/lr_20m.npy')"
+mmap,the 7 skip_indices test rows are 100% NaN,7/7 all-NaN,"mmap_test_rows=1367;skip_indices=[1, 8, 223, 272, 1088, 1103, 1175];all_nan=True",PASS,scripts/evaluation/evaluation_config_20260218.json skip_indices + np.isnan(mmap_test/lr_20m.npy[skip])
+checkpoint,best_model.pt SHA-256,b3161eb9c96514890e5a62c502ec25bd8cc6ef4d965beb5f73b59eeac39c2ae5,b3161eb9c96514890e5a62c502ec25bd8cc6ef4d965beb5f73b59eeac39c2ae5,PASS,
+checkpoint,checkpoint epoch/val_loss vs training_history.json,identical,epoch=102;val_loss=0.08745826110243797;history_len=107;min_val_loss=0.08745826110243797;min_index=102,PASS,
+checkpoint,trainable parameter count,1566234,1566234,PASS,
+radiometry,S2 baseline 04.00: COPERNICUS/S2_SR_HARMONIZED + /10000.0 clip,both PASS,L0b-RAD-001=PASS; L0b-RAD-001b=PASS; L0b-RAD-002=PASS,PASS,no raw COPERNICUS/S2_SR reference anywhere
+overlap,phaseL0b_field_sr_overlap.csv rows,105 (42 K2 + 63 PHASE_F),105 (42 K2 + 63 PHASE_F),PASS,
+overlap,field rows with missing/unresolved tile bounds,0,0,PASS,"K2 via phase D transform=37, K2 via pyproj T17RNK grid=5, PHASE_F via saved H3b tile=63"
+overlap,PHASE_F field tiles reproduced from the H3b affine within 1e-8 deg,<= 1e-08,4.961e-09,PASS,
+overlap,phaseD pixel-sample transform triple is unique,"('T17RNK','EPSG:32617','10;0;499980;0;-10;3000000')",True,PASS,
+overlap,PHASE_F H3e frame dates agree with phaseH3d_sr_sequences.csv,0 mismatches,0,PASS,
+overlap,no field unit shares an exact date with any SR frame,0 EXACT_DATE_OVERLAP,0,PASS,leakage gate
+overlap,no unit is left UNKNOWN,0 UNKNOWN,0,PASS,every unit needs either a verified tile or an explicit non-overlap verdict
+summary,every predeclared enum member has an explicit row (zero-row rule),22 enum rows,22 present,PASS,
+preservation,pre-existing files modified,0,0,PASS,
+preservation,pre-existing files removed,0,0,PASS,
+preservation,non-phaseL0b_ files added to the artifact root,0,0,PASS,
+preservation,symlink set unchanged (compared by readlink target),identical,identical,PASS,
+preservation,final re-snapshot still shows every pre-existing file intact,0 changed,0 changed,PASS,second snapshot taken after all data tables were written
+quarantine,no Auth/*.json credential path leaks into any output file,0 files,0,PASS,
+quarantine,no Earth Engine / auth module was imported,ee/AuthGEE/AuthGEESTAs34 not in sys.modules,none,PASS,"no GEE handle exists in this process, so no live query was possible"
+quarantine,no live GEE / network call executed,0,0,PASS,"offline audit: chunk pickles, mmap arrays, checkpoint and text/AST only"
+performance,peak RSS across the full 46-chunk unpickling pass below the 250 MB budget,< 250 MB,88.1 MB (baseline before the pass 55.2 MB; torch imported during the pass: False),PASS,"torch (the ~200 MB runtime baseline) is imported only after the chunk pass, so the 250 MB budget is measured exactly where it applies; array payloads >= 65536 bytes are seeked past and never materialised"
+performance,peak process RSS logged,numeric MB value,789.8 MB,PASS,"absolute peak over the whole run, dominated by the mandatory torch runtime (377.1 MB already at torch's first use)"
+outputs,every phaseL0b_ table already written has the exact required columns,all tables written at comparison time,"6 tables checked (checkpoint_and_code_audit.csv,sr_sample_inventory.csv,sta_gap_distributions.csv,field_sr_overlap.csv,input_manifest.csv,preservation_manifest.csv)",PASS,"the tables written after this snapshot (validation.csv itself, run_metadata.csv, output_manifest.csv) are covered by the final header re-check recorded in phaseL0b_run_metadata.csv"
+outputs,gap distribution table covers 6 STA x 4 scopes x 2 gap metrics,48,48,PASS,
+outputs,audit table check_ids are unique,no duplicates,unique,PASS,
+outputs,field_sr_overlap missing_fields_reason is sorted-key JSON,sorted keys,ok,PASS,

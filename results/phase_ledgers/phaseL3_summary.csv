@@ -1,0 +1,307 @@
+scope,metric,value,unit_of_count,source_table,note
+target_status,INCLUDED_TYPHA_CANDIDATE,60,units,phaseL3_target_and_fold_table.csv,105-unit target status distribution across full predeclared enum
+target_status,EXCLUDED_NON_TYPHA_EAV,3,units,phaseL3_target_and_fold_table.csv,105-unit target status distribution across full predeclared enum
+target_status,K2_TYPHA_DESCRIPTIVE_TRANSFER,16,units,phaseL3_target_and_fold_table.csv,105-unit target status distribution across full predeclared enum
+target_status,K2_SAV_DESCRIPTIVE_ONLY,17,units,phaseL3_target_and_fold_table.csv,105-unit target status distribution across full predeclared enum
+target_status,EXCLUDED_NO_FIXED_K2_POINT_PASS,9,units,phaseL3_target_and_fold_table.csv,105-unit target status distribution across full predeclared enum
+target_subgroup,PF_EAV_TYPHA_LIVE_LEAVES,60,units,phaseL3_target_and_fold_table.csv,105-unit L2 subgroup distribution across full predeclared enum
+target_subgroup,PF_EAV_OTHER_LIVE_LEAVES,3,units,phaseL3_target_and_fold_table.csv,105-unit L2 subgroup distribution across full predeclared enum
+target_subgroup,K2_TYPHA_CONSTRUCTIBLE,16,units,phaseL3_target_and_fold_table.csv,105-unit L2 subgroup distribution across full predeclared enum
+target_subgroup,K2_SAV_CONSTRUCTIBLE,17,units,phaseL3_target_and_fold_table.csv,105-unit L2 subgroup distribution across full predeclared enum
+target_subgroup,K2_POINT_FAIL_TARGET_UNVERIFIED,9,units,phaseL3_target_and_fold_table.csv,105-unit L2 subgroup distribution across full predeclared enum
+cohort,PHASE_F,63,units,phaseL3_target_and_fold_table.csv,105-unit cohort distribution
+cohort,K2,42,units,phaseL3_target_and_fold_table.csv,105-unit cohort distribution
+eligibility_flag_true,el_E1_pf4way_c10,36,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+eligibility_flag_true,el_E2_pf4way_p0_36,36,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+eligibility_flag_true,el_E3_pf4way_p0_56,56,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+eligibility_flag_true,el_E4_pf_rgb3way_c10,51,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+eligibility_flag_true,el_E5_pf_1date_c10,56,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+eligibility_flag_true,el_shift28_all9,28,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+eligibility_flag_true,el_k2_ps_typha,16,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+eligibility_flag_true,el_k2_ps_sav,17,units,phaseL3_target_and_fold_table.csv,Count of rows with eligibility flag True
+inferential_status:phaseL3_oof_metrics.csv,EXACT_2POW_G_RANDOMIZATION,368,configs,phaseL3_oof_metrics.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_oof_metrics.csv,NOT_APPLICABLE_M0_FOLD_MEAN,80,configs,phaseL3_oof_metrics.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_oof_metrics.csv,NOT_APPLICABLE_LT_6_GROUPS,44,configs,phaseL3_oof_metrics.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_oof_metrics.csv,DESCRIPTIVE_UNDERPOWERED_LT_6_SITES,0,configs,phaseL3_oof_metrics.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_oof_metrics.csv,DESCRIPTIVE_TEMPORAL_TRANSFER_3_K2_SITES,0,configs,phaseL3_oof_metrics.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_paired_comparisons.csv,EXACT_2POW_G_RANDOMIZATION,496,comparisons,phaseL3_paired_comparisons.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_paired_comparisons.csv,NOT_APPLICABLE_M0_FOLD_MEAN,110,comparisons,phaseL3_paired_comparisons.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_paired_comparisons.csv,NOT_APPLICABLE_LT_6_GROUPS,52,comparisons,phaseL3_paired_comparisons.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_paired_comparisons.csv,DESCRIPTIVE_UNDERPOWERED_LT_6_SITES,0,comparisons,phaseL3_paired_comparisons.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_paired_comparisons.csv,DESCRIPTIVE_TEMPORAL_TRANSFER_3_K2_SITES,0,comparisons,phaseL3_paired_comparisons.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_k2_descriptive_and_transfer.csv,EXACT_2POW_G_RANDOMIZATION,0,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_k2_descriptive_and_transfer.csv,NOT_APPLICABLE_M0_FOLD_MEAN,0,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_k2_descriptive_and_transfer.csv,NOT_APPLICABLE_LT_6_GROUPS,0,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_k2_descriptive_and_transfer.csv,DESCRIPTIVE_UNDERPOWERED_LT_6_SITES,16,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared inferential_status enum with explicit zero rows
+inferential_status:phaseL3_k2_descriptive_and_transfer.csv,DESCRIPTIVE_TEMPORAL_TRANSFER_3_K2_SITES,120,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared inferential_status enum with explicit zero rows
+experiment_id:oof_metrics,E1_PF_4WAY_C10_PRIMARY,156,configs,phaseL3_oof_metrics.csv,Full predeclared experiment_id enum in oof_metrics
+experiment_id:oof_metrics,E2_PF_4WAY_P0_INTERSECT36,104,configs,phaseL3_oof_metrics.csv,Full predeclared experiment_id enum in oof_metrics
+experiment_id:oof_metrics,E3_PF_4WAY_P0_FULL56,104,configs,phaseL3_oof_metrics.csv,Full predeclared experiment_id enum in oof_metrics
+experiment_id:oof_metrics,E4_PF_RGB_3WAY_C10,60,configs,phaseL3_oof_metrics.csv,Full predeclared experiment_id enum in oof_metrics
+experiment_id:oof_metrics,E5_PF_SINGLEDATE_PSS2_C10,68,configs,phaseL3_oof_metrics.csv,Full predeclared experiment_id enum in oof_metrics
+experiment_id:fold_models,E1_PF_4WAY_C10_PRIMARY,884,fold_fits,phaseL3_fold_models.csv,Full predeclared experiment_id enum in fold_models
+experiment_id:fold_models,E2_PF_4WAY_P0_INTERSECT36,780,fold_fits,phaseL3_fold_models.csv,Full predeclared experiment_id enum in fold_models
+experiment_id:fold_models,E3_PF_4WAY_P0_FULL56,936,fold_fits,phaseL3_fold_models.csv,Full predeclared experiment_id enum in fold_models
+experiment_id:fold_models,E4_PF_RGB_3WAY_C10,510,fold_fits,phaseL3_fold_models.csv,Full predeclared experiment_id enum in fold_models
+experiment_id:fold_models,E5_PF_SINGLEDATE_PSS2_C10,578,fold_fits,phaseL3_fold_models.csv,Full predeclared experiment_id enum in fold_models
+model_id:oof_metrics,M0_FOLD_MEAN,80,configs,phaseL3_oof_metrics.csv,Full predeclared model_id enum in oof_metrics
+model_id:oof_metrics,M1_OLS_INDEX,160,configs,phaseL3_oof_metrics.csv,Full predeclared model_id enum in oof_metrics
+model_id:oof_metrics,M2_RIDGE_COMMON4B,136,configs,phaseL3_oof_metrics.csv,Full predeclared model_id enum in oof_metrics
+model_id:oof_metrics,M2_RIDGE_FULL5B,92,configs,phaseL3_oof_metrics.csv,Full predeclared model_id enum in oof_metrics
+model_id:oof_metrics,M2_RIDGE_RGB4,24,configs,phaseL3_oof_metrics.csv,Full predeclared model_id enum in oof_metrics
+model_id:oof_metrics,NOT_APPLICABLE,0,configs,phaseL3_oof_metrics.csv,Full predeclared model_id enum in oof_metrics
+model_id:k2_descriptive_and_transfer,M0_FOLD_MEAN,24,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared model_id enum in k2_descriptive_and_transfer
+model_id:k2_descriptive_and_transfer,M1_OLS_INDEX,48,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared model_id enum in k2_descriptive_and_transfer
+model_id:k2_descriptive_and_transfer,M2_RIDGE_COMMON4B,48,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared model_id enum in k2_descriptive_and_transfer
+model_id:k2_descriptive_and_transfer,M2_RIDGE_FULL5B,0,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared model_id enum in k2_descriptive_and_transfer
+model_id:k2_descriptive_and_transfer,M2_RIDGE_RGB4,0,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared model_id enum in k2_descriptive_and_transfer
+model_id:k2_descriptive_and_transfer,NOT_APPLICABLE,16,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared model_id enum in k2_descriptive_and_transfer
+response_scale:oof_metrics,RAW_IDENTITY,286,configs,phaseL3_oof_metrics.csv,Full predeclared response_scale enum in oof_metrics
+response_scale:oof_metrics,LOG1P_SMEARING,206,configs,phaseL3_oof_metrics.csv,Full predeclared response_scale enum in oof_metrics
+response_scale:oof_metrics,NOT_APPLICABLE,0,configs,phaseL3_oof_metrics.csv,Full predeclared response_scale enum in oof_metrics
+response_scale:k2_descriptive_and_transfer,RAW_IDENTITY,72,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared response_scale enum in k2_descriptive_and_transfer
+response_scale:k2_descriptive_and_transfer,LOG1P_SMEARING,48,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared response_scale enum in k2_descriptive_and_transfer
+response_scale:k2_descriptive_and_transfer,NOT_APPLICABLE,16,analyses,phaseL3_k2_descriptive_and_transfer.csv,Full predeclared response_scale enum in k2_descriptive_and_transfer
+table_row_counts,phaseL3_target_and_fold_table.csv,105,rows,phaseL3_target_and_fold_table.csv,Total saved CSV rows
+table_row_counts,phaseL3_fold_predictions.csv,22052,rows,phaseL3_fold_predictions.csv,Total saved CSV rows
+table_row_counts,phaseL3_fold_models.csv,3688,rows,phaseL3_fold_models.csv,Total saved CSV rows
+table_row_counts,phaseL3_oof_metrics.csv,492,rows,phaseL3_oof_metrics.csv,Total saved CSV rows
+table_row_counts,phaseL3_paired_comparisons.csv,658,rows,phaseL3_paired_comparisons.csv,Total saved CSV rows
+table_row_counts,phaseL3_shift_sensitivity.csv,128,rows,phaseL3_shift_sensitivity.csv,Total saved CSV rows
+table_row_counts,phaseL3_k2_descriptive_and_transfer.csv,136,rows,phaseL3_k2_descriptive_and_transfer.csv,Total saved CSV rows
+numerical_diagnostics,worst_kkt_max_abs_residual,3.600000000000e-11,max_abs_residual,phaseL3_fold_models.csv,Maximum KKT residual across all fold_models and K2 transfer fits
+numerical_diagnostics,n_kkt_fits_checked,11296,fits,phaseL3_fold_models.csv,Total closed-form Ridge/OLS/M0 fits verified
+numerical_diagnostics,total_negative_preds_oof,78,predictions,phaseL3_oof_metrics.csv,Sum of unclipped negative predictions across oof_metrics
+numerical_diagnostics,total_extrap_capped_oof,34,predictions,phaseL3_oof_metrics.csv,Sum of capped LOG1P_SMEARING predictions across oof_metrics
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,568.18499210,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=473.06289683 bias=-1.01630486 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,606.11853372,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.18750000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,-0.13798257,ratio,phaseL3_oof_metrics.csv,mae=509.73679152 bias=43.89868480 p_mae=0.18750000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,596.54638939,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.04687500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,-0.10232315,ratio,phaseL3_oof_metrics.csv,mae=501.78213416 bias=19.39216387 p_mae=0.06250000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,642.62616256,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.26562500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.27919658,ratio,phaseL3_oof_metrics.csv,mae=515.12950594 bias=-28.65652919 p_mae=0.25781250
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,658.97043809,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.14843750
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.34509311,ratio,phaseL3_oof_metrics.csv,mae=522.57003421 bias=-41.99740472 p_mae=0.11718750
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,568.18499210,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=473.06289683 bias=-1.01630486 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,603.87343918,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.50000000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,-0.12956789,ratio,phaseL3_oof_metrics.csv,mae=510.51536553 bias=41.74489356 p_mae=0.34375000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,599.17867251,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.44531250
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,-0.11207269,ratio,phaseL3_oof_metrics.csv,mae=501.46363099 bias=9.90633597 p_mae=0.29687500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,630.57367735,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.43750000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.23166375,ratio,phaseL3_oof_metrics.csv,mae=514.49018955 bias=-28.94944021 p_mae=0.27343750
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,662.42544119,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.05468750
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.35923482,ratio,phaseL3_oof_metrics.csv,mae=525.21410944 bias=-46.32032957 p_mae=0.10156250
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,631.66067950,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.40625000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.23591377,ratio,phaseL3_oof_metrics.csv,mae=515.38401385 bias=-29.71405960 p_mae=0.26562500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,664.84020767,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.03906250
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.36916263,ratio,phaseL3_oof_metrics.csv,mae=526.59400677 bias=-47.68228161 p_mae=0.10937500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M0_FOLD_MEAN|RAW_IDENTITY,568.18499210,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=473.06289683 bias=-1.01630486 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M1_OLS_INDEX|LOG1P_SMEARING,602.89796633,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.50000000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M1_OLS_INDEX|LOG1P_SMEARING,-0.12592152,ratio,phaseL3_oof_metrics.csv,mae=505.77285677 bias=37.08731135 p_mae=0.39843750
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M1_OLS_INDEX|RAW_IDENTITY,605.15283125,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.46093750
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M1_OLS_INDEX|RAW_IDENTITY,-0.13435927,ratio,phaseL3_oof_metrics.csv,mae=501.95380816 bias=3.79821163 p_mae=0.31250000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_COMMON4B|LOG1P_SMEARING,835.10000062,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.36718750
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-1.16021736,ratio,phaseL3_oof_metrics.csv,mae=587.81202059 bias=50.40924220 p_mae=0.26562500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_COMMON4B|RAW_IDENTITY,770.43832138,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.09375000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.83863802,ratio,phaseL3_oof_metrics.csv,mae=562.86111646 bias=-84.56644750 p_mae=0.17968750
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_FULL5B|LOG1P_SMEARING,800.34725557,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.33593750
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.98416326,ratio,phaseL3_oof_metrics.csv,mae=581.90910148 bias=37.01687377 p_mae=0.25000000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_FULL5B|RAW_IDENTITY,763.80624830,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.08593750
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|S2_3frame_B8A|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.80711960,ratio,phaseL3_oof_metrics.csv,mae=561.24069438 bias=-82.60090250 p_mae=0.17187500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,568.18499210,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=473.06289683 bias=-1.01630486 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,589.04410555,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.48437500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,-0.07477143,ratio,phaseL3_oof_metrics.csv,mae=510.09390589 bias=31.32293487 p_mae=0.17968750
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,584.73159352,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.46875000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,-0.05909179,ratio,phaseL3_oof_metrics.csv,mae=497.38762159 bias=6.52346669 p_mae=0.18750000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,599.57315803,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.35156250
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.11353750,ratio,phaseL3_oof_metrics.csv,mae=499.16613391 bias=-20.57837917 p_mae=0.14843750
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,604.90667088,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.11718750
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.13343660,ratio,phaseL3_oof_metrics.csv,mae=498.53742380 bias=-23.69101412 p_mae=0.13281250
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,645.14796555,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.29687500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.28925596,ratio,phaseL3_oof_metrics.csv,mae=530.75027292 bias=-7.50931594 p_mae=0.15625000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,661.77762145,g_m2,phaseL3_oof_metrics.csv,n=36 G=8 p_mse=0.07812500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOCO_C10_CLUSTER|SR_6m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.35657759,ratio,phaseL3_oof_metrics.csv,mae=534.77788906 bias=-36.70767612 p_mae=0.19531250
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,568.33761635,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=471.53234127 bias=-4.64805089 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,606.43980023,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.17187500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,-0.13857748,ratio,phaseL3_oof_metrics.csv,mae=508.32268059 bias=40.03940059 p_mae=0.18750000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,596.75821084,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.04687500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,-0.10251372,ratio,phaseL3_oof_metrics.csv,mae=500.27480047 bias=15.64140076 p_mae=0.06250000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,642.85831235,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.26562500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.27943352,ratio,phaseL3_oof_metrics.csv,mae=513.49756283 bias=-32.64420846 p_mae=0.26562500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,659.12975936,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.14062500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.34502091,ratio,phaseL3_oof_metrics.csv,mae=520.97138444 bias=-45.81779704 p_mae=0.10937500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,568.33761635,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=471.53234127 bias=-4.64805089 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,603.16747913,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.50000000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,-0.12632321,ratio,phaseL3_oof_metrics.csv,mae=508.22395546 bias=39.18886328 p_mae=0.35937500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,598.85677421,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.43750000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,-0.11028157,ratio,phaseL3_oof_metrics.csv,mae=499.64927306 bias=6.90551052 p_mae=0.29687500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,632.08034189,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.42187500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.23689195,ratio,phaseL3_oof_metrics.csv,mae=510.60469764 bias=-41.08641940 p_mae=0.40625000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,663.71210510,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.03125000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.36378740,ratio,phaseL3_oof_metrics.csv,mae=522.59113239 bias=-56.18065958 p_mae=0.25000000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,633.63841112,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.39062500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.24299731,ratio,phaseL3_oof_metrics.csv,mae=511.57986019 bias=-43.45949051 p_mae=0.40625000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,666.58016970,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.03125000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.37559940,ratio,phaseL3_oof_metrics.csv,mae=523.82984181 bias=-59.03089552 p_mae=0.21875000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M0_FOLD_MEAN|RAW_IDENTITY,568.33761635,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=471.53234127 bias=-4.64805089 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M1_OLS_INDEX|LOG1P_SMEARING,602.94740475,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.50000000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M1_OLS_INDEX|LOG1P_SMEARING,-0.12550145,ratio,phaseL3_oof_metrics.csv,mae=504.37561283 bias=34.02808619 p_mae=0.39062500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M1_OLS_INDEX|RAW_IDENTITY,605.25327959,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.43750000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M1_OLS_INDEX|RAW_IDENTITY,-0.13412650,ratio,phaseL3_oof_metrics.csv,mae=500.53429934 bias=0.42189456 p_mae=0.31250000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_COMMON4B|LOG1P_SMEARING,762.77902431,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.34375000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.80129432,ratio,phaseL3_oof_metrics.csv,mae=561.95470053 bias=33.12262717 p_mae=0.29687500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_COMMON4B|RAW_IDENTITY,614.90479500,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.09375000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.17058500,ratio,phaseL3_oof_metrics.csv,mae=500.29534804 bias=-34.44092534 p_mae=0.21875000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_FULL5B|LOG1P_SMEARING,781.91706211,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.31250000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.89281678,ratio,phaseL3_oof_metrics.csv,mae=568.02239219 bias=35.93460710 p_mae=0.29687500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_FULL5B|RAW_IDENTITY,618.76658839,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.09375000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|S2_3frame_B8A|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.18533445,ratio,phaseL3_oof_metrics.csv,mae=502.68211006 bias=-36.98938909 p_mae=0.20312500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,568.33761635,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=471.53234127 bias=-4.64805089 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,587.81896028,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.50000000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,-0.06973050,ratio,phaseL3_oof_metrics.csv,mae=507.48822091 bias=29.25162002 p_mae=0.25000000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,583.99197417,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.48437500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,-0.05584691,ratio,phaseL3_oof_metrics.csv,mae=495.25005369 bias=4.12507308 p_mae=0.28125000
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,628.32964379,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.28125000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.22225633,ratio,phaseL3_oof_metrics.csv,mae=508.39584600 bias=-47.96729743 p_mae=0.29687500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,657.36363857,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.04687500
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.33782268,ratio,phaseL3_oof_metrics.csv,mae=518.88132068 bias=-58.90401455 p_mae=0.17187500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,673.29029292,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.21875000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.40343371,ratio,phaseL3_oof_metrics.csv,mae=539.92217140 bias=-42.32670145 p_mae=0.17187500
+highlight_dry_rmse_pooled,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,690.04083928,g_m2,phaseL3_oof_metrics.csv,n=36 G=7 p_mse=0.06250000
+highlight_dry_r2_oof,E1_PF_4WAY_C10_PRIMARY|LOSO_SITE|SR_6m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.47413340,ratio,phaseL3_oof_metrics.csv,mae=545.71775512 bias=-70.48534805 p_mae=0.07812500
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,576.23731871,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=474.07636484 bias=5.73142829 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,609.60544860,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.03125000
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,-0.11916706,ratio,phaseL3_oof_metrics.csv,mae=486.37762723 bias=-24.09495042 p_mae=0.08593750
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,620.60985104,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.06250000
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,-0.15993744,ratio,phaseL3_oof_metrics.csv,mae=494.05393525 bias=-28.38105300 p_mae=0.09765625
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_RGB4|LOG1P_SMEARING,649.50056664,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.00390625
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_RGB4|LOG1P_SMEARING,-0.27044628,ratio,phaseL3_oof_metrics.csv,mae=526.28715550 bias=-47.25572181 p_mae=0.00390625
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_RGB4|RAW_IDENTITY,661.98893012,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.00390625
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_RGB4|RAW_IDENTITY,-0.31977134,ratio,phaseL3_oof_metrics.csv,mae=533.86524189 bias=-54.18830140 p_mae=0.00390625
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,576.23731871,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=474.07636484 bias=5.73142829 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,597.04728772,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.75390625
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,-0.07353127,ratio,phaseL3_oof_metrics.csv,mae=477.40991377 bias=13.42566133 p_mae=0.86718750
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,600.11535884,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.55078125
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,-0.08459281,ratio,phaseL3_oof_metrics.csv,mae=481.91127705 bias=5.15922259 p_mae=0.62109375
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_RGB4|LOG1P_SMEARING,614.88092181,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.41015625
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_RGB4|LOG1P_SMEARING,-0.13862122,ratio,phaseL3_oof_metrics.csv,mae=501.99200003 bias=-12.35829003 p_mae=0.39062500
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_RGB4|RAW_IDENTITY,620.23614506,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.22265625
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_RGB4|RAW_IDENTITY,-0.15854093,ratio,phaseL3_oof_metrics.csv,mae=506.90686802 bias=-15.61416807 p_mae=0.27734375
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M0_FOLD_MEAN|RAW_IDENTITY,576.23731871,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=474.07636484 bias=5.73142829 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M1_OLS_INDEX|LOG1P_SMEARING,591.81184902,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.41015625
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M1_OLS_INDEX|LOG1P_SMEARING,-0.05478647,ratio,phaseL3_oof_metrics.csv,mae=476.72590359 bias=21.89657536 p_mae=0.70703125
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M1_OLS_INDEX|RAW_IDENTITY,587.48444862,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.71093750
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M1_OLS_INDEX|RAW_IDENTITY,-0.03941741,ratio,phaseL3_oof_metrics.csv,mae=476.14882336 bias=8.78256241 p_mae=0.62109375
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M2_RIDGE_RGB4|LOG1P_SMEARING,637.58948511,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.40625000
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M2_RIDGE_RGB4|LOG1P_SMEARING,-0.22427655,ratio,phaseL3_oof_metrics.csv,mae=533.14750783 bias=0.49153104 p_mae=0.28906250
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M2_RIDGE_RGB4|RAW_IDENTITY,609.04650797,g_m2,phaseL3_oof_metrics.csv,n=51 G=9 p_mse=0.35546875
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOCO_C10_CLUSTER|SR_3m_RGB|M2_RIDGE_RGB4|RAW_IDENTITY,-0.11711569,ratio,phaseL3_oof_metrics.csv,mae=500.93739543 bias=-8.60414370 p_mae=0.26171875
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,576.26613164,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=473.34077869 bias=4.12262659 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,609.96999326,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.05468750
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,-0.12039394,ratio,phaseL3_oof_metrics.csv,mae=485.47623142 bias=-26.85660695 p_mae=0.07812500
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,620.94192396,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.07812500
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,-0.16106297,ratio,phaseL3_oof_metrics.csv,mae=493.23984763 bias=-30.98277772 p_mae=0.11718750
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M2_RIDGE_RGB4|LOG1P_SMEARING,649.57869558,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.00781250
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M2_RIDGE_RGB4|LOG1P_SMEARING,-0.27062488,ratio,phaseL3_oof_metrics.csv,mae=525.38723469 bias=-49.30954925 p_mae=0.00781250
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M2_RIDGE_RGB4|RAW_IDENTITY,662.05681993,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.00781250
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|PS_3m|M2_RIDGE_RGB4|RAW_IDENTITY,-0.31991005,ratio,phaseL3_oof_metrics.csv,mae=533.02784890 bias=-56.10940456 p_mae=0.00781250
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,576.26613164,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=473.34077869 bias=4.12262659 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,596.42990930,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.70312500
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,-0.07120511,ratio,phaseL3_oof_metrics.csv,mae=474.85928432 bias=11.77876099 p_mae=0.85937500
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,600.51355492,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.41406250
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,-0.08592402,ratio,phaseL3_oof_metrics.csv,mae=480.74245257 bias=0.49071969 p_mae=0.72656250
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M2_RIDGE_RGB4|LOG1P_SMEARING,614.66576970,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.36718750
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M2_RIDGE_RGB4|LOG1P_SMEARING,-0.13771076,ratio,phaseL3_oof_metrics.csv,mae=500.45271864 bias=-14.61393660 p_mae=0.45312500
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M2_RIDGE_RGB4|RAW_IDENTITY,620.38675157,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.17968750
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|S2_10m|M2_RIDGE_RGB4|RAW_IDENTITY,-0.15898773,ratio,phaseL3_oof_metrics.csv,mae=505.88500467 bias=-18.52431110 p_mae=0.32812500
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M0_FOLD_MEAN|RAW_IDENTITY,576.26613164,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=473.34077869 bias=4.12262659 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M1_OLS_INDEX|LOG1P_SMEARING,588.73326592,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.46875000
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M1_OLS_INDEX|LOG1P_SMEARING,-0.04373671,ratio,phaseL3_oof_metrics.csv,mae=471.48609865 bias=19.37869571 p_mae=0.88281250
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M1_OLS_INDEX|RAW_IDENTITY,588.22365574,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.52343750
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M1_OLS_INDEX|RAW_IDENTITY,-0.04193057,ratio,phaseL3_oof_metrics.csv,mae=474.46602676 bias=0.49683515 p_mae=0.67968750
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M2_RIDGE_RGB4|LOG1P_SMEARING,637.18418974,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.35937500
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M2_RIDGE_RGB4|LOG1P_SMEARING,-0.22259831,ratio,phaseL3_oof_metrics.csv,mae=530.55633264 bias=-3.04448698 p_mae=0.38281250
+highlight_dry_rmse_pooled,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M2_RIDGE_RGB4|RAW_IDENTITY,609.66190999,g_m2,phaseL3_oof_metrics.csv,n=51 G=8 p_mse=0.21875000
+highlight_dry_r2_oof,E4_PF_RGB_3WAY_C10|LOSO_SITE|SR_3m_RGB|M2_RIDGE_RGB4|RAW_IDENTITY,-0.11926245,ratio,phaseL3_oof_metrics.csv,mae=499.61374530 bias=-13.55352999 p_mae=0.34375000
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,556.20641230,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=455.13420404 bias=4.68976478 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,607.09129261,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.18750000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,-0.19134083,ratio,phaseL3_oof_metrics.csv,mae=502.75267090 bias=67.70258029 p_mae=0.11328125
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,595.24913566,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.18750000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,-0.14531662,ratio,phaseL3_oof_metrics.csv,mae=487.72872941 bias=43.67793556 p_mae=0.10546875
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,619.46752027,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.11718750
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.24040954,ratio,phaseL3_oof_metrics.csv,mae=490.74143920 bias=5.38999946 p_mae=0.13671875
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,631.96831986,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.12500000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.29097738,ratio,phaseL3_oof_metrics.csv,mae=492.10787912 bias=-10.55886537 p_mae=0.07031250
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,556.20641230,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=455.13420404 bias=4.68976478 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,656.59819345,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.32421875
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,-0.39356549,ratio,phaseL3_oof_metrics.csv,mae=539.47723682 bias=96.07645805 p_mae=0.35937500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,604.94335473,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.25000000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,-0.18292562,ratio,phaseL3_oof_metrics.csv,mae=504.17716697 bias=57.44703577 p_mae=0.23437500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,609.54973745,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.35156250
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.20100914,ratio,phaseL3_oof_metrics.csv,mae=500.73512202 bias=5.60189713 p_mae=0.23437500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_COMMON4B|RAW_IDENTITY,612.91767680,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.20312500
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_10m|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.21431766,ratio,phaseL3_oof_metrics.csv,mae=498.44233108 bias=-4.19903222 p_mae=0.13671875
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,556.20641230,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=455.13420404 bias=4.68976478 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,638.20393381,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.24609375
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,-0.31657914,ratio,phaseL3_oof_metrics.csv,mae=528.11529476 bias=85.02038286 p_mae=0.18359375
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,612.91399971,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.25000000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,-0.21430309,ratio,phaseL3_oof_metrics.csv,mae=503.71130565 bias=50.99999366 p_mae=0.19531250
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,619.84770731,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.22265625
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.24193257,ratio,phaseL3_oof_metrics.csv,mae=507.22219465 bias=1.50987148 p_mae=0.15625000
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,626.08296667,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.15234375
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.26704428,ratio,phaseL3_oof_metrics.csv,mae=505.55422380 bias=-11.44390615 p_mae=0.14453125
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,622.59789193,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.21484375
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.25297761,ratio,phaseL3_oof_metrics.csv,mae=508.49071125 bias=0.62635894 p_mae=0.14843750
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,630.24197244,g_m2,phaseL3_oof_metrics.csv,n=56 G=9 p_mse=0.15234375
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOCO_C10_CLUSTER|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.28393389,ratio,phaseL3_oof_metrics.csv,mae=507.31498796 bias=-13.49924730 p_mae=0.14453125
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,556.16882930,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=454.52870954 bias=3.53005782 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,607.08253176,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.18750000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|LOG1P_SMEARING,-0.19146745,ratio,phaseL3_oof_metrics.csv,mae=502.19196028 bias=66.55957321 p_mae=0.10156250
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,595.22367543,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.18750000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M1_OLS_INDEX|RAW_IDENTITY,-0.14537343,ratio,phaseL3_oof_metrics.csv,mae=487.13647179 bias=42.52039244 p_mae=0.10156250
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,619.43756450,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.10937500
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.24045721,ratio,phaseL3_oof_metrics.csv,mae=490.06348738 bias=4.08249010 p_mae=0.14062500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,631.93239275,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.12500000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|PS_3m|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.29100506,ratio,phaseL3_oof_metrics.csv,mae=491.45968405 bias=-11.81009333 p_mae=0.07812500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,556.16882930,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=454.52870954 bias=3.53005782 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,656.59580608,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.31250000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|LOG1P_SMEARING,-0.39374370,ratio,phaseL3_oof_metrics.csv,mae=539.00128020 bias=95.11645739 p_mae=0.33593750
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,604.93009259,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.25000000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M1_OLS_INDEX|RAW_IDENTITY,-0.18303362,ratio,phaseL3_oof_metrics.csv,mae=503.63972027 bias=56.35255789 p_mae=0.21875000
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,609.44494407,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.33593750
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.20075849,ratio,phaseL3_oof_metrics.csv,mae=499.55133991 bias=3.50680793 p_mae=0.25781250
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M2_RIDGE_COMMON4B|RAW_IDENTITY,612.93056401,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.17968750
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_10m|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.21453285,ratio,phaseL3_oof_metrics.csv,mae=497.60837529 bias=-6.14983699 p_mae=0.17187500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,556.16882930,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=NOT_APPLICABLE
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M0_FOLD_MEAN|RAW_IDENTITY,0.00000000,ratio,phaseL3_oof_metrics.csv,mae=454.52870954 bias=3.53005782 p_mae=NOT_APPLICABLE
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,637.99371515,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.24218750
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|LOG1P_SMEARING,-0.31588977,ratio,phaseL3_oof_metrics.csv,mae=527.30974517 bias=84.12179987 p_mae=0.17968750
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,612.82990694,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.25000000
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M1_OLS_INDEX|RAW_IDENTITY,-0.21413398,ratio,phaseL3_oof_metrics.csv,mae=503.04392218 bias=49.84579351 p_mae=0.20312500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,619.55208077,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.22656250
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|LOG1P_SMEARING,-0.24091590,ratio,phaseL3_oof_metrics.csv,mae=505.60955615 bias=-1.01519331 p_mae=0.20312500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,626.00800256,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.14843750
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_COMMON4B|RAW_IDENTITY,-0.26691209,ratio,phaseL3_oof_metrics.csv,mae=504.50837980 bias=-13.55808319 p_mae=0.17187500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,622.24086885,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.22656250
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|LOG1P_SMEARING,-0.25171015,ratio,phaseL3_oof_metrics.csv,mae=506.68288478 bias=-2.13994800 p_mae=0.20312500
+highlight_dry_rmse_pooled,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,630.18248214,g_m2,phaseL3_oof_metrics.csv,n=56 G=8 p_mse=0.14062500
+highlight_dry_r2_oof,E5_PF_SINGLEDATE_PSS2_C10|LOSO_SITE|S2_20m_COARSEST|M2_RIDGE_FULL5B|RAW_IDENTITY,-0.28386501,ratio,phaseL3_oof_metrics.csv,mae=506.19264938 bias=-15.85144962 p_mae=0.17187500

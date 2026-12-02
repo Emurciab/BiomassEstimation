@@ -1,0 +1,40 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Credentials & local secrets (never commit)
+Auth/
+*credentials*
+*.pem
+*.key
+.env
+.env.*
+
+# Large raw archives, proprietary commercial imagery, & model checkpoints
+*.npz
+*.npy
+*.pt
+*.pth
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.xlsx
+*.xls
+*.docx
+*.gdb
+*.gdbtable
+
+# Large row-level prediction dumps (> 5 MB)
+*oof_predictions.csv
+*fold_predictions.csv
+*support_features.csv
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

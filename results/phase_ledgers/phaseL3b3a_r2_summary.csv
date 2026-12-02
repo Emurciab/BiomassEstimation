@@ -1,0 +1,55 @@
+scope,metric,value,unit,detail
+SR_TEMPORAL_MODE_C10,CAUSAL_3FRAME_T2,58,units,
+SR_TEMPORAL_MODE_C10,CAUSAL_2FRAME_T1,30,units,
+SR_TEMPORAL_MODE_C10,SINGLE_FRAME_T1,29,units,
+SR_SUPPORT_STATUS_C10,PASS_PRIMARY_100PCT,114,units,
+SR_SUPPORT_STATUS_C10,PASS_FALLBACK_90PCT,3,units,
+SR_SUPPORT_STATUS_C10,WITHHELD_LT_90PCT,0,units,
+SR_TEMPORAL_MODE_C20,CAUSAL_3FRAME_T2,58,units,
+SR_TEMPORAL_MODE_C20,CAUSAL_2FRAME_T1,30,units,
+SR_TEMPORAL_MODE_C20,SINGLE_FRAME_T1,29,units,
+SR_SUPPORT_STATUS_C20,PASS_PRIMARY_100PCT,111,units,
+SR_SUPPORT_STATUS_C20,PASS_FALLBACK_90PCT,3,units,
+SR_SUPPORT_STATUS_C20,WITHHELD_LT_90PCT,3,units,
+SR_FIDELITY,sr10_area_r_min,0.270579,unitless,over 117 SR units
+SR_FIDELITY,sr10_area_r_median,0.967801,unitless,over 117 SR units
+SR_FIDELITY,sr10_area_r_max,0.992325,unitless,over 117 SR units
+SR_FIDELITY,sr20_area_r_min,0.794013,unitless,over 117 SR units
+SR_FIDELITY,sr20_area_r_median,0.981559,unitless,over 117 SR units
+SR_FIDELITY,sr20_area_r_max,0.998504,unitless,over 117 SR units
+SR_FIDELITY,sr10_area_mad_min,0.001673,unitless,over 117 SR units
+SR_FIDELITY,sr10_area_mad_median,0.003854,unitless,over 117 SR units
+SR_FIDELITY,sr10_area_mad_max,0.021677,unitless,over 117 SR units
+SR_FIDELITY,sr20_area_mad_min,0.006627,unitless,over 117 SR units
+SR_FIDELITY,sr20_area_mad_median,0.030193,unitless,over 117 SR units
+SR_FIDELITY,sr20_area_mad_max,0.070673,unitless,over 117 SR units
+SR_FIDELITY,sr10_ctr_mad_min,0.001019,unitless,over 117 SR units
+SR_FIDELITY,sr10_ctr_mad_median,0.002713,unitless,over 117 SR units
+SR_FIDELITY,sr10_ctr_mad_max,0.045330,unitless,over 117 SR units
+SR_FIDELITY,sr20_ctr_mad_min,0.002474,unitless,over 117 SR units
+SR_FIDELITY,sr20_ctr_mad_median,0.025012,unitless,over 117 SR units
+SR_FIDELITY,sr20_ctr_mad_max,0.088730,unitless,over 117 SR units
+STAGE_COVERAGE_ALL,LOCAL_G377_G378,70,units,
+STAGE_COVERAGE_ALL,FIELD_STA1W_JUMP_AWD,35,units,
+STAGE_COVERAGE_ALL,DBHYDRO_EXTERNAL,0,units,
+STAGE_COVERAGE_ALL,NO_LOCAL_GAUGE_COVERAGE,73,units,
+GEDI_OVERLAP,HIT_WITHIN_50M,2,units,
+GEDI_OVERLAP,NO_GEDI_HIT,4,units,
+SAV_COHORT,SAV_STA2_C1_2015,12,rows,
+SAV_COHORT,SAV_STA2_C3_K5,17,rows,
+SAV_S2_LAG_REGIME,CAUSAL_PRE_OR_SAMEDAY_21D,0,rows,
+SAV_S2_LAG_REGIME,POST_HARVEST_FALLBACK_14D,1,rows,
+SAV_S2_LAG_REGIME,NO_QUALIFYING_SCENE,16,rows,
+SAV_S2_LAG_REGIME,NOT_APPLICABLE_HLS_COHORT,12,rows,
+PHENOLOGY_COUNTS,hls_n_clear_365d_min,3,images,
+PHENOLOGY_COUNTS,hls_n_clear_365d_median,12,images,
+PHENOLOGY_COUNTS,hls_n_clear_365d_max,42,images,
+PHENOLOGY_COUNTS,hls_n_clear_90d_min,0,images,
+PHENOLOGY_COUNTS,hls_n_clear_90d_median,3,images,
+PHENOLOGY_COUNTS,hls_n_clear_90d_max,14,images,
+PHENOLOGY_COUNTS,s1_n_365d_min,2,images,
+PHENOLOGY_COUNTS,s1_n_365d_median,13,images,
+PHENOLOGY_COUNTS,s1_n_365d_max,33,images,
+COMPUTE_BUDGET,total_computepixels_calls,234,calls,limit<=400
+COMPUTE_BUDGET,gee_discovery_rpcs,18,rpcs,
+COMPUTE_BUDGET,sr_device,cuda,device,

@@ -1,0 +1,13 @@
+section,check,expected,observed,result,detail
+offline,zero_forbidden_imports_network_auth_and_bytecode_off,"ast_bad=[], sys_bad=[], dont_write_bytecode=True, auth_json=0","ast_bad=[], sys_bad=[], dont_write_bytecode=True, auth_json=0",PASS,numpy loads stdlib urllib.parse internally; urllib.request/http/socket/requests/ee/torch all absent
+inputs,all_9_inputs_sha256_unchanged,9/9,9/9,PASS,
+sav,sav_2015_sheet_drywt_x4_vs_phaseA_master,"IN/MID<=1e-9, OUT_multiset<=1e-9","IN/MID=0.00e+00, OUT_multiset=0.00e+00",PASS,"Outflow sheet Q1..Q4=[192.34,237.74,130.64,150.74]*4 matches phaseA C200 multiset (cyclic order offset in phaseA noted)"
+sav,zero_unacidified_chara_tc_as_organic_c,{'False'},['False'],PASS,
+math_integrity,closed_form_ridge_and_wa_kkt,<= 1.0e-08,3.274e-11,PASS,
+math_integrity,logistic_lbfgsb_grad_inf,<= 1.0e-05,3.332e-06,PASS,
+math_integrity,t4_live_frac_strictly_in_0_1,0 < pred < 1,"[0.0049, 0.8596]",PASS,
+math_integrity,sat_awd_hat_oof_zero_test_leakage,">= 1 checks, 0 breaches","checks=798, breaches=0",PASS,
+math_integrity,two_stage_compositional_identity,"f64<=1e-12, csv<=2e-3","count=2204, f64=0.00e+00, csv=9.79e-04",PASS,
+inference,exact_2g_and_mc20k_seed20261123_dispatch,"bad_pm=False, exp4a={'UNDERPOWERED_LT_6'}","bad_pm=False, exp4a=['UNDERPOWERED_LT_6']",PASS,
+schema,zero_bad_tokens_across_all_tables,0,0,PASS,
+preservation,preexisting_1126_files_unchanged_and_pycache_12,"1126/1126 unchanged, mod=0, del=0, bad_add=0, pycache=12","1126/1126 unchanged, mod=0, del=0, bad_add=0, pycache=12",PASS,

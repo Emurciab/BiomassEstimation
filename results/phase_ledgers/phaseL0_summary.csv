@@ -1,0 +1,44 @@
+scope,metric,value,unit_of_count,source_table,note
+ALL,branches_records,84,records,phaseL0_branches.csv,Count of saved L0 rows
+ALL,branches_rows_with_unknown_fields,51,records,phaseL0_branches.csv,Rows containing at least one literal UNKNOWN
+ALL,candidates_records,289,records,phaseL0_candidates.csv,Count of saved L0 rows
+ALL,candidates_rows_with_unknown_fields,126,records,phaseL0_candidates.csv,Rows containing at least one literal UNKNOWN
+ALL,component_links_records,207,records,phaseL0_component_links.csv,Count of saved L0 rows
+ALL,component_links_rows_with_unknown_fields,0,records,phaseL0_component_links.csv,Rows containing at least one literal UNKNOWN
+ALL,distinct_matched_h3e_records,34,H3e records,phaseL0_prior_links.csv,Distinct H3e source rows matched by saved exact keys
+ALL,prior_links_COORD_BASIS_UNKNOWN,63,link records/pairs,phaseL0_prior_links.csv,Rows are retained per declared link type
+ALL,prior_links_COORD_BASIS_UNKNOWN_distinct_source_units,63,source units,phaseL0_prior_links.csv,Distinct source cohort/unit pairs
+ALL,prior_links_CROSS_S2_PIXEL,29,link records/pairs,phaseL0_prior_links.csv,Rows are retained per declared link type
+ALL,prior_links_CROSS_S2_PIXEL_distinct_source_units,16,source units,phaseL0_prior_links.csv,Distinct source cohort/unit pairs
+ALL,prior_links_CROSS_SITE_QUADRAT_DIFF_DATE,15,link records/pairs,phaseL0_prior_links.csv,Rows are retained per declared link type
+ALL,prior_links_CROSS_SITE_QUADRAT_DIFF_DATE_distinct_source_units,15,source units,phaseL0_prior_links.csv,Distinct source cohort/unit pairs
+ALL,prior_links_K2_H3E_READINESS_UNKNOWN,42,link records/pairs,phaseL0_prior_links.csv,Rows are retained per declared link type
+ALL,prior_links_K2_H3E_READINESS_UNKNOWN_distinct_source_units,42,source units,phaseL0_prior_links.csv,Distinct source cohort/unit pairs
+ALL,prior_links_PHASE_F_H3E_SEQUENCE,63,link records/pairs,phaseL0_prior_links.csv,Rows are retained per declared link type
+ALL,prior_links_PHASE_F_H3E_SEQUENCE_distinct_source_units,63,source units,phaseL0_prior_links.csv,Distinct source cohort/unit pairs
+ALL,prior_links_WITHIN_SITE_QUADRAT_DIFF_DATE,33,link records/pairs,phaseL0_prior_links.csv,Rows are retained per declared link type
+ALL,prior_links_WITHIN_SITE_QUADRAT_DIFF_DATE_distinct_source_units,26,source units,phaseL0_prior_links.csv,Distinct source cohort/unit pairs
+ALL,prior_links_records,245,records,phaseL0_prior_links.csv,Count of saved L0 rows
+ALL,prior_links_rows_with_unknown_fields,182,records,phaseL0_prior_links.csv,Rows containing at least one literal UNKNOWN
+ALL,target_evidence_records,171,records,phaseL0_target_evidence.csv,Count of saved L0 rows
+ALL,target_evidence_rows_with_unknown_fields,72,records,phaseL0_target_evidence.csv,Rows containing at least one literal UNKNOWN
+ALL,units_records,105,records,phaseL0_units.csv,Count of saved L0 rows
+ALL,units_rows_with_unknown_fields,63,records,phaseL0_units.csv,Rows containing at least one literal UNKNOWN
+K2,candidate_records_PS_SR,162,candidate records,phaseL0_candidates.csv,Saved candidate/selection rows; no collapsing by scene or coordinate
+K2,candidate_records_PS_TOA,1,candidate records,phaseL0_candidates.csv,Saved candidate/selection rows; no collapsing by scene or coordinate
+K2,distinct_known_harvest_keys,42,harvest keys,phaseL0_component_links.csv,Distinct known exact source harvest_key values
+K2,distinct_known_pixel_dates,28,pixel-dates,phaseL0_units.csv,"Distinct (STA, pixel, harvest_date) records"
+K2,selected_signed_lag_days_PS_SR_-4,8,selected branch records,phaseL0_branches.csv,Saved selected K2 branch lag; signed lag retained verbatim
+K2,selected_signed_lag_days_PS_SR_-7,8,selected branch records,phaseL0_branches.csv,Saved selected K2 branch lag; signed lag retained verbatim
+K2,selected_signed_lag_days_PS_SR_0,1,selected branch records,phaseL0_branches.csv,Saved selected K2 branch lag; signed lag retained verbatim
+K2,selected_signed_lag_days_PS_SR_7,16,selected branch records,phaseL0_branches.csv,Saved selected K2 branch lag; signed lag retained verbatim
+K2,selected_signed_lag_records_PS_SR,33,selected branch records,phaseL0_branches.csv,Branches with both saved chosen asset and signed lag
+K2,selected_signed_lag_records_PS_TOA,0,selected branch records,phaseL0_branches.csv,Branches with both saved chosen asset and signed lag
+K2,source_units,42,source units,phaseL0_units.csv,Unit records retained at source grain
+K2,units_with_known_coordinate_pair,42,source units,phaseL0_units.csv,Both reference coordinates known; no coordinate certification implied
+PHASE_F,candidate_records_PS_SR,63,candidate records,phaseL0_candidates.csv,Saved candidate/selection rows; no collapsing by scene or coordinate
+PHASE_F,candidate_records_S2_TARGET,63,candidate records,phaseL0_candidates.csv,Saved candidate/selection rows; no collapsing by scene or coordinate
+PHASE_F,distinct_known_harvest_keys,63,harvest keys,phaseL0_component_links.csv,Distinct known exact source harvest_key values
+PHASE_F,distinct_known_pixel_dates,34,pixel-dates,phaseL0_units.csv,"Distinct (STA, pixel, harvest_date) records"
+PHASE_F,source_units,63,source units,phaseL0_units.csv,Unit records retained at source grain
+PHASE_F,units_with_known_coordinate_pair,0,source units,phaseL0_units.csv,Both reference coordinates known; no coordinate certification implied

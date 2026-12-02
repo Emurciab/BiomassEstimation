@@ -1,0 +1,9 @@
+section,check,expected,observed,result,detail
+blinding,outcome_quarantine_and_checkpoint_sha,"outcome_reads=0, auth_json=0, dont_write_bytecode=True, authgee=False, ckpt=b3161eb9c965","outcome_reads=0, auth_json=0, dont_write_bytecode=True, authgee=False, ckpt=b3161eb9c965",PASS,
+budget,computepixels_within_400,0 < calls <= 400,234 calls,PASS,
+sr_quality,sr_117_units_234_rows_clean_and_causal_t_target,"234 rows, sr_bad=0, min_pix>=1, t_match=True, recomp_err<=1e-5","rows=234, sr_bad=0, min_pix_ok=True, t_match=True, recomp_err=3.73e-07",PASS,
+sr_quality,sr_area_pooled_correlation_ge_085,"med_sr20_r >= 0.85, med_sr10_r >= 0.85","med_sr20_r=0.9816, med_sr10_r=0.9678",PASS,
+phenology_hydro,phenology_178_units_causal_and_finite,"178 rows, bad=0, hls>=1, s1>=1, max_date<=harvest_date","rows=178, bad=0, causal_and_covered=True",PASS,
+phenology_hydro,hydro_178_rows_42_sites_3dep_and_g377_overlap,"178 rows, 42 sites, overlap<=0.02ft, bad=0","rows=178, sites=42, overlap_max=0.0150, bad=0",PASS,
+phenology_hydro,sav_29_rows_and_gedi_6_rows,"sav=29 (12+17, bad=0), gedi=6 (hits=2)","sav=29 (bad=0), gedi=6 (hits=2)",PASS,
+preservation,preexisting_1111_files_unchanged_and_zero_pyc,"1111/1111 unchanged, mod=0, del=0, bad_add=0, pycache=12, sr_pyc_same=True","1111/1111 unchanged, mod=0, del=0, bad_add=0, pycache=12, sr_pyc_same=True",PASS,
