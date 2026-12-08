@@ -1,6 +1,6 @@
 # Wetland Biomass & Carbon Estimation (`BiomassEstimation`)
 
-**Working Manuscript:**Physical Limits, Multi-Sensor Fusion, Hydrologic Coupling, and Virtual SuperDove Hindcasting for Aquatic Vegetation Biomass and Carbon in Everglades Stormwater Treatment Areas*
+**Working Manuscript:** Physical Limits, Multi-Sensor Fusion, Hydrologic Coupling, and Virtual SuperDove Hindcasting for Aquatic Vegetation Biomass and Carbon in Everglades Stormwater Treatment Areas*
 
 [![Repository Status](https://img.shields.io/badge/Phase-L0--L3c_Audited-2E7D32)](#pipeline-architecture--reproducibility)
 [![Cross-Validation](https://img.shields.io/badge/Validation-LOSO__SITE_%2B_2%5EG_Permutation-1565C0)](docs/MANUSCRIPT5_METHODOLOGY.md#29-statistical-modeling-compositional-partitioning-operational-classification-and-grouped-validation-tables36)
